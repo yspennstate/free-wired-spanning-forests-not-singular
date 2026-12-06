@@ -1,0 +1,1297 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pp}{\mathbb P}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+\newtheorem{example}[theorem]{Example}
+
+\title[Free and wired spanning forests need not be singular]{Free and wired uniform spanning forests can differ
+without being mutually singular}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{60K35, 60J10, 05C05, 05C80, 31C20}
+\keywords{uniform spanning forest, free and wired boundary conditions, mutual singularity, absolute continuity,
+effective resistance, Wilson's algorithm}
+
+\begin{abstract}
+Question~10.58 of Lyons and Peres, \emph{Probability on Trees and Networks}, first asked by Benjamini, Lyons, Peres
+and Schramm, asks whether the free and the wired uniform spanning forests of a network are mutually singular whenever
+they differ. They need not be. We join two copies of a layered network by one edge $b$. The edge $b$ lies in the free
+forest almost surely and in the wired forest with probability $4/5$, yet the free forest is absolutely continuous with
+respect to the wired forest. The same holds on a simple graph of maximum degree three. On a one-ended simple graph of
+maximum degree three, the two forests differ, are not mutually singular, and give positive probability to the same
+cylinder events. The proof bounds the second moment of a likelihood ratio, which is a ratio of effective resistances,
+by Wilson's algorithm.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A \emph{network} $\Gamma=(V,E,c)$ is a countable, connected, locally finite multigraph without loops, with vertex set
+$V$, edge set $E$, and conductances $c:E\to(0,\infty)$. A graph is a network with $c\equiv1$. On a finite network
+the \emph{uniform spanning tree} is the random spanning tree $t$ chosen with probability proportional to
+$c(t)=\prod_{e\in t}c(e)$. Let $\Gamma$ be infinite, and let $V_1\subseteq V_2\subseteq\cdots$ be finite sets with
+union $V$ such that each induced network $\Gamma[V_L]$ is connected. The uniform spanning trees of the networks
+$\Gamma[V_L]$ converge weakly as $L\to\infty$. The limit is the \emph{free uniform spanning forest}
+$\mathrm{FSF}_\Gamma$. Contract $V\setminus V_L$ to a single vertex instead. The uniform spanning trees of these
+networks also converge, and the limit is the \emph{wired uniform spanning forest} $\mathrm{WSF}_\Gamma$. Neither limit
+depends on the choice of the sets $V_L$~\cite{BLPS}, \cite[Chapter~10]{LP}. Numbered items and pages of~\cite{LP}
+refer to the authors' electronic version of 19 August 2026, listed in the bibliography. Both forests are probability
+measures on $\{0,1\}^E$, and we identify a point of $\{0,1\}^E$ with the set of edges where it equals $1$. Precise
+definitions are recalled in Section~\ref{sec:prelim}.
+
+Question~10.58 of~\cite{LP} (p.~385), credited there to~\cite{BLPS}, where it is Question~15.11, asks whether
+$\mathrm{FSF}_\Gamma$ and $\mathrm{WSF}_\Gamma$ are mutually singular whenever they are different. We answer it in
+the negative. On two of our examples we prove more: the free forest is absolutely continuous with respect to the wired
+forest.
+
+The first example is a weighted network. Let $H$ have vertex set $\bigcup_{j\ge0}\Lambda_j$, where the \emph{levels}
+$\Lambda_j$ are disjoint, $|\Lambda_j|=N_j=4^j$, and $\Lambda_0=\{o\}$. Join every vertex of $\Lambda_j$ to every
+vertex of $\Lambda_{j+1}$ by one edge of conductance
+\begin{equation}\label{eq:cj}
+c_j=\frac{2^j}{N_jN_{j+1}}=2^{-3j-2},
+\end{equation}
+for every $j\ge0$, and use no other edges. Let $G$ consist of two disjoint copies $H^{(1)}$ and $H^{(2)}$ of $H$, with
+roots $o_1$ and $o_2$, together with one edge $b$ of conductance $1$ between $o_1$ and $o_2$. We write $\{b\in\mathfrak
+F\}$ for the event that $b$ belongs to the random forest $\mathfrak F$, and $\mu\ll\nu$ if $\mu$ is absolutely
+continuous with respect to $\nu$.
+
+\begin{theorem}\label{thm:weighted}
+On the network $G$,
+\[
+\mathrm{FSF}_G(b\in\mathfrak F)=1,\qquad \mathrm{WSF}_G(b\in\mathfrak F)=\frac45,\qquad
+\mathrm{FSF}_G\ll\mathrm{WSF}_G .
+\]
+In particular $\mathrm{FSF}_G\ne\mathrm{WSF}_G$, and the two measures are not mutually singular.
+\end{theorem}
+
+The measure $\mathrm{WSF}_G$ is not absolutely continuous with respect to $\mathrm{FSF}_G$, since the event
+$\{b\notin\mathfrak F\}$ has wired probability $1/5$ and free probability $0$. Every automorphism of the network $G$
+fixes the edge $b$, the only edge of conductance $1$. So it preserves the graph distance to $\{o_1,o_2\}$, and every
+orbit of the automorphism group is finite. Replace each edge of $G$ other than $b$ by a path of unit edges. The result
+is a simple graph $\widehat G$ with the same properties (Corollary~\ref{cor:simple}). In $\widehat G$ the vertices
+$o_1,o_2$ are the only vertices of degree $5$, so the orbits of $\widehat G$ are finite as well. The degrees of
+$\widehat G$ are unbounded, and bounded degree needs another construction.
+
+\begin{theorem}\label{thm:degree3}
+There is a simple graph $G'$ of maximum degree three, with unit conductances, consisting of two copies of a graph $H'$
+joined by one edge $b$, such that
+\[
+\mathrm{FSF}_{G'}(b\in\mathfrak F)=1,\qquad \mathrm{WSF}_{G'}(b\in\mathfrak F)=\frac{2R'}{1+2R'},\qquad
+\mathrm{FSF}_{G'}\ll\mathrm{WSF}_{G'},
+\]
+where $R'$ is the effective resistance from the root of $H'$ to infinity, and $512\le R'\le4720/9$.
+\end{theorem}
+
+The networks $G$ and $G'$ have two ends, and $b$ separates them. This is not essential. A network is
+\emph{one-ended} if for every finite set $\mathcal K$ of vertices the graph $\Gamma\setminus\mathcal K$ has exactly one
+infinite connected component.
+
+\begin{theorem}\label{thm:oneend}
+There is a one-ended simple graph $G''$ of maximum degree three, with unit conductances, that contains an edge $b$ and
+paths $\gamma_j$, $j\ge1$, whose interior vertices have degree two, with the following properties. Let
+$\widehat{\mathcal A}$ be the event that every path $\gamma_j$ has an edge outside $\mathfrak F$.
+\begin{enumerate}
+\item[(a)] $\mathrm{FSF}_{G''}(\widehat{\mathcal A})\ge15/16$ and $\mathrm{WSF}_{G''}(\widehat{\mathcal A})\ge15/16$.
+For every event $A$, $\mathrm{WSF}_{G''}(A\cap\widehat{\mathcal A})=0$ implies $\mathrm{FSF}_{G''}(A\cap\widehat{\mathcal
+A})=0$.
+\item[(b)] $\mathrm{FSF}_{G''}(\widehat{\mathcal A}\cap\{b\notin\mathfrak F\})=0<\mathrm{WSF}_{G''}(\widehat{\mathcal
+A}\cap\{b\notin\mathfrak F\})$. In particular $\mathrm{FSF}_{G''}\ne\mathrm{WSF}_{G''}$, and the two measures are not
+mutually singular.
+\item[(c)] Let $S$ and $D$ be disjoint finite sets of edges. Then $\mathrm{FSF}_{G''}(S\subseteq\mathfrak F,\
+D\cap\mathfrak F=\emptyset)>0$ if and only if $\mathrm{WSF}_{G''}(S\subseteq\mathfrak F,\ D\cap\mathfrak
+F=\emptyset)>0$. This holds if and only if $S$ contains no cycle and $G''\setminus D$ is connected.
+\end{enumerate}
+\end{theorem}
+
+Part~(c) holds on every one-ended network (Lemma~\ref{lem:support}). So on $G''$ no event that depends on finitely
+many edges has probability zero under one of the two forests and positive probability under the other. Part~(a) gives
+an event $\widehat{\mathcal A}$ of probability at least $15/16$ under both laws on which $\mathrm{FSF}_{G''}\ll
+\mathrm{WSF}_{G''}$. Hence $\mathrm{FSF}_{G''}$ and $\mathrm{WSF}_{G''}$ are not mutually singular. Part~(a) says
+nothing about the size of the overlap of the two laws. It also does not say whether $\mathrm{FSF}_{G''}\ll
+\mathrm{WSF}_{G''}$ off $\widehat{\mathcal A}$, and we do not prove that here.
+
+Thus the question is answered in the negative in the following sense. The statement ``if $\mathrm{FSF}_\Gamma\ne
+\mathrm{WSF}_\Gamma$, then they are mutually singular'' fails for the weighted network $G$, for the simple graph $G'$
+of maximum degree three, and for the one-ended simple graph $G''$ of maximum degree three. On $G$ and $G'$ the failure
+is as strong as possible in one direction: the free forest is absolutely continuous with respect to the wired forest.
+
+\subsection*{Context}
+The free and wired forests are defined as above in~\cite{BLPS} and~\cite[Chapter~10]{LP}. Wilson's algorithm rooted at
+infinity samples the wired forest~\cite[Theorem~5.1]{BLPS}; it is not used here. By~\cite[Theorem~7.3]{BLPS},
+$\mathrm{FSF}_\Gamma=\mathrm{WSF}_\Gamma$ if and only if every harmonic function of finite Dirichlet energy on $\Gamma$
+is constant. The answer to the question is known to be positive in two cases. If a group acts on the network so that
+every vertex has an infinite orbit, then distinct $\mathrm{FSF}$ and $\mathrm{WSF}$ are singular~\cite[Corollary~10.19,
+p.~357]{LP}. The remark after Question~10.58 of~\cite{LP} adds that the answer is positive for trees, where one of the
+two forests has a single component and the other has an almost surely constant number of
+components~\cite[Theorem~10.26]{LP}, and when the automorphism group has an infinite orbit. On a connected locally
+finite graph one infinite orbit forces all orbits to be infinite, since automorphisms preserve distances and balls are
+finite. So a counterexample must have only finite orbits, and it cannot be a tree. Lyons~\cite{Lyo} develops the
+general theory of determinantal probability measures, of which the free and wired uniform spanning forests are
+examples. We use~\cite[Theorem~7.3]{BLPS} on each copy of $H$ and of $H'$, where the two forests coincide; the
+difference between the free and wired forests of $G$, $G'$ and $G''$ comes only from the way the two copies are
+joined. Free and wired minimal spanning forests~\cite[Chapter~11]{LP} are not considered here.
+
+\subsection*{Why the usual routes do not apply}
+Singularity is usually proved by comparing an almost surely constant quantity, such as a number of components, or by
+averaging over an infinite orbit, and $G$ has only finite orbits. On the copy of $H$ where the two laws differ, the
+conductance from the observed component of $o$ to the rest has bounded mean (Lemma~\ref{lem:greenH}), so cutting $o$
+off from the boundary changes the law only by a likelihood ratio that is bounded in $L^2$.
+
+\subsection*{Idea of the proof}
+In $G$ the edge $b$ is a bridge, so every spanning tree of a finite free approximation contains it. Hence
+$\mathrm{FSF}_G$ is $b$ together with two independent copies of the free forest of $H$, which equals the wired forest
+$\mu$ of $H$. In the wired approximations, when $b$ is present one copy of $H$ carries a spanning forest that separates
+its root from the boundary. So, on $\{b\in\mathfrak F\}$, the wired forest of $G$ is a mixture of $\nu\otimes\mu$ and
+$\mu\otimes\nu$, where $\nu$ is the limit of these separating forests. Everything reduces to $\mu\ll\nu$ on one copy
+of $H$. On an observation of finitely many edges, the likelihood ratio of $\mu$ to $\nu$ is the ratio of the effective
+resistance from the root to the boundary before the observation and after it. The second resistance is at least the
+inverse of the conductance that leaves the observed component of the root. Wilson's algorithm bounds the mean of this
+conductance uniformly. This gives a martingale bounded in $L^2$, and its limit is the density of $\mu$ with respect to
+$\nu$. For degree three we replace each vertex of $H$ by a binary tree and each edge by a long path. For one end we add
+long paths between the two copies whose total effect is small.
+
+The examples and the proofs of Theorems~\ref{thm:weighted}, \ref{thm:degree3} and~\ref{thm:oneend} are new as far as
+we know. The tools are classical: Kirchhoff's formula for edge probabilities, contraction and deletion, Wilson's
+algorithm on finite networks~\cite{Wil}, and~\cite[Theorem~7.3]{BLPS}. Section~\ref{sec:prelim} recalls finite
+networks, spanning forests and the free and wired forests. Section~\ref{sec:general} proves the comparison for one copy
+and the decomposition of the joined network in general. Section~\ref{sec:weighted} proves Theorem~\ref{thm:weighted},
+and Section~\ref{sec:subdivide} subdivides edges. Sections~\ref{sec:degree3} and~\ref{sec:oneend} prove
+Theorems~\ref{thm:degree3} and~\ref{thm:oneend}. The symbols are listed in Appendix~\ref{app:symbols}.
+
+Some questions remain open. We do not know whether $\mathrm{FSF}_{G''}\ll\mathrm{WSF}_{G''}$ on all of $G''$. We do
+not know whether distinct free and wired forests must be mutually singular on unimodular random rooted networks. We
+also do not know whether $\mathrm{WSF}_\Gamma\ll\mathrm{FSF}_\Gamma$ can hold on a network on which the two forests
+differ.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection*{Finite networks}
+Let $\Gamma=(V,E,c)$ be a finite connected network. Write $\mathcal Z(\Gamma)=\sum_tc(t)$, the sum over all spanning
+trees $t$ of $\Gamma$, and let $\mathrm{UST}_\Gamma(t)=c(t)/\mathcal Z(\Gamma)$. For a disconnected finite network put
+$\mathcal Z(\Gamma)=0$. For distinct vertices $s,s'$, a \emph{separating forest} for $s,s'$ is a spanning forest of
+$\Gamma$ with exactly two components, one containing $s$ and the other containing $s'$. Write $\mathcal
+Z(\Gamma;s,s')=\sum_{\mathfrak f}c(\mathfrak f)$, the sum over separating forests $\mathfrak f$ for $s,s'$, and, when $\mathcal Z(\Gamma;s,s')>0$, let
+$\mathrm{USF}^{s,s'}_\Gamma(\mathfrak f)=c(\mathfrak f)/\mathcal Z(\Gamma;s,s')$.
+
+Let $R(s\leftrightarrow s';\Gamma)$ be the effective resistance between $s$ and $s'$, and $C(s\leftrightarrow
+s';\Gamma)=1/R(s\leftrightarrow s';\Gamma)$ the effective conductance. For $f:V\to\mathbb R$ put
+$\mathcal D(f)=\sum_{e\in E}c(e)\,(df(e))^2$, where $df(e)=f(e^+)-f(e^-)$ for a fixed orientation $(e^-,e^+)$ of $e$.
+We use three classical results on effective resistance, all in~\cite[Chapter~2]{LP}. The \emph{Dirichlet principle}:
+$C(s\leftrightarrow s';\Gamma)=\min\{\mathcal D(f):f(s)=1,\ f(s')=0\}$. \emph{Thomson's principle}:
+$R(s\leftrightarrow s';\Gamma)=\min\sum_ec(e)^{-1}\theta(e)^2$ over unit flows $\theta$ from $s$ to $s'$.
+\emph{Rayleigh monotonicity}: increasing conductances, adding edges, or identifying vertices does not increase
+effective resistances.
+
+\begin{lemma}[Kirchhoff's effective resistance formula~{\cite[Chapter~4]{LP}}]\label{lem:kirchhoff}
+Let $\Gamma$ be a finite connected network and $e\in E$ an edge with distinct endpoints $x,y$. Then
+$\mathrm{UST}_\Gamma(e\in t)=c(e)\,R(x\leftrightarrow y;\Gamma)$.
+\end{lemma}
+
+\begin{lemma}\label{lem:twoterminal}
+Let $\Gamma$ be a finite connected network and $s\ne s'$ vertices. Then $\mathcal Z(\Gamma;s,s')=R(s\leftrightarrow
+s';\Gamma)\,\mathcal Z(\Gamma)$. In particular $\mathcal Z(\Gamma;s,s')>0$.
+\end{lemma}
+
+\begin{proof}
+Fix $a>0$ and let $\Gamma^a$ be $\Gamma$ with a new edge $e^*$ of conductance $a$ between $s$ and $s'$. A set
+$t\ni e^*$ of edges is a spanning tree of $\Gamma^a$ if and only if $t\setminus\{e^*\}$ is a separating forest for
+$s,s'$ in $\Gamma$. Indeed, $t\setminus\{e^*\}$ has $|V|-2$ edges, and it is acyclic with $s$ and $s'$ in different
+components if and only if $t$ is acyclic. An acyclic set of $|V|-2$ edges has exactly two components. Hence
+$\mathcal Z(\Gamma^a)=\mathcal Z(\Gamma)+a\mathcal Z(\Gamma;s,s')$, and $\mathrm{UST}_{\Gamma^a}(e^*\in t)=
+a\mathcal Z(\Gamma;s,s')/\mathcal Z(\Gamma^a)$. By Lemma~\ref{lem:kirchhoff} and the parallel law this
+probability equals $a R^a$, where $R^a=R/(1+a R)$ and $R=R(s\leftrightarrow s';\Gamma)$. Solving
+$a\mathcal Z(\Gamma;s,s')/(\mathcal Z(\Gamma)+a\mathcal Z(\Gamma;s,s'))=a R/(1+a R)$ gives the claim. Since
+$\Gamma$ is connected, $\mathcal Z(\Gamma)>0$ and $R>0$.
+\end{proof}
+
+For a set $S$ of edges of $\Gamma$, the network $\Gamma/S$ is obtained by identifying the two endpoints of each edge of
+$S$, removing the edges of $S$, and removing the loops that arise. For a set $D$ of edges, $\Gamma\setminus D$ is
+obtained by removing them. In these operations we keep the names of edges, so an edge of $\Gamma/S$ is an edge
+of $\Gamma$.
+
+\begin{lemma}\label{lem:atom}
+Let $\Gamma$ be a finite connected network, $E'\subseteq E$, and $S\subseteq E'$. Put
+$Q=(\Gamma/S)\setminus(E'\setminus S)$.
+\begin{enumerate}
+\item[(i)] If $S$ contains a cycle, no spanning tree $t$ and no separating forest $\mathfrak f$ satisfies $t\cap E'=S$ or
+$\mathfrak f\cap E'=S$.
+\item[(ii)] If $S$ is acyclic, then $\sum_{t:\ t\cap E'=S}c(t)=c(S)\,\mathcal Z(Q)$.
+\item[(iii)] If $S$ is acyclic and $s\ne s'$ are vertices not joined by a path in $S$, let $\hat s,\hat s'$ be their
+images in $Q$. Then $\hat s\ne\hat s'$ and $\sum_{\mathfrak f}c(\mathfrak f)=c(S)\,\mathcal Z(Q;\hat s,\hat s')$, where the sum is over
+separating forests $\mathfrak f$ for $s,s'$ in $\Gamma$ with $\mathfrak f\cap E'=S$. Here $\mathcal Z(Q;\hat s,\hat s')$ is defined as
+the sum over separating forests of $Q$ even if $Q$ is disconnected.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) is clear. For (ii), $|V(\Gamma/S)|=|V|-|S|$ since $S$ is acyclic. If $t\supseteq S$ is a spanning tree of $\Gamma$,
+then $t\setminus S$ is a connected spanning subgraph of $\Gamma/S$ with $|V(\Gamma/S)|-1$ edges, hence a spanning tree;
+it contains no loop of $\Gamma/S$, since such an edge would close a cycle with $S$. Conversely, if $t'$ is a spanning
+tree of $\Gamma/S$, then $t'\cup S$ is connected and spanning in $\Gamma$, because each class of identified vertices is
+connected by $S$, and it has $|V|-1$ edges, so it is a spanning tree. The spanning trees $t$ of $\Gamma$ with $t\cap
+E'=S$ are therefore the sets $t'\cup S$ with $t'$ a spanning tree of $Q$, and $c(t)=c(S)c(t')$. For (iii), let
+$\Gamma_{ss'}$ be $\Gamma$ with $s$ and $s'$ identified. As in the proof of Lemma~\ref{lem:twoterminal}, a set of edges
+is a separating forest for $s,s'$ in $\Gamma$ if and only if it is a spanning tree of $\Gamma_{ss'}$: it has
+$|V|-2$ edges, and a cycle of $\Gamma_{ss'}$ is a cycle of $\Gamma$ or a path from $s$ to $s'$. The same holds in $Q$.
+Since $s,s'$ are not joined in $S$, the set $S$ is acyclic in $\Gamma_{ss'}$, and $(\Gamma_{ss'}/S)\setminus
+(E'\setminus S)$ is $Q$ with $\hat s$ and $\hat s'$ identified. Now apply~(ii) to $\Gamma_{ss'}$.
+\end{proof}
+
+Conditioning the uniform spanning tree on the absence of an edge $e$ gives $\mathrm{UST}_{\Gamma\setminus\{e\}}$ when
+$\Gamma\setminus\{e\}$ is connected, and conditioning on its presence gives $\mathrm{UST}_{\Gamma/\{e\}}$ together with
+$e$. Both statements follow directly from the definition, as in Lemma~\ref{lem:atom}.
+
+The \emph{network random walk} on $\Gamma$ moves from $x$ along an edge $e$ at $x$ with probability $c(e)/\pi(x)$,
+where $\pi(x)=\sum_{e\ni x}c(e)$. Let $v_0$ be a vertex. \emph{Wilson's algorithm} with root $v_0$~\cite{Wil},
+\cite[Chapter~4]{LP} works as follows. Enumerate $V\setminus\{v_0\}$ as $v_1,\dots,v_k$ and put $\mathcal T_0=\{v_0\}$. For
+$i=1,\dots,k$, if $v_i\notin \mathcal T_{i-1}$, run a network random walk from $v_i$, independent of everything before, until
+it hits the vertex set of $\mathcal T_{i-1}$; erase its loops in chronological order and add the resulting path to $\mathcal T_{i-1}$ to
+obtain $\mathcal T_i$; otherwise $\mathcal T_i=\mathcal T_{i-1}$. Then $\mathcal T_k$ has law $\mathrm{UST}_\Gamma$, for every enumeration.
+
+\begin{lemma}\label{lem:wilson}
+Let $\Gamma$ be a finite connected network, $v_0$ a vertex, and $x,y\in V\setminus\{v_0\}$. Let $X$ and $Y$ be independent
+network random walks from $x$ and from $y$, each stopped when it first hits $v_0$, and let $\mathrm{LE}(X)$ be the loop
+erasure of $X$. Then
+\begin{align*}
+&\mathrm{UST}_\Gamma(\text{the path in $t$ from $x$ to $y$ does not visit }v_0)\\
+&\qquad=\Pp\bigl(Y\text{ visits a vertex of }\mathrm{LE}(X)\text{ other than }v_0\bigr).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Run Wilson's algorithm with root $v_0$ and an enumeration that starts with $x,y$. The first walk gives the path
+$\mathrm{LE}(X)$ from $x$ to $v_0$. The second walk can be taken to be $Y$ stopped when it first hits $\mathrm{LE}(X)$.
+If it first hits $\mathrm{LE}(X)$ at a vertex $u\ne v_0$ (possibly $u=y$), the path from $y$ to $x$ in the final tree is
+the loop erasure of $Y$ up to $u$ followed by the part of $\mathrm{LE}(X)$ from $u$ back to $x$, and neither visits
+$v_0$. If it first hits $\mathrm{LE}(X)$ at $v_0$, that path passes through $v_0$.
+\end{proof}
+
+\subsection*{Infinite networks}
+Let $\Gamma=(V,E,c)$ be an infinite network. An \emph{exhaustion} is a sequence of finite sets $V_1\subseteq
+V_2\subseteq\cdots$ with union $V$ such that every induced network $\Gamma[V_L]$ is connected. Let $\Gamma^{\mathrm
+W}_L$ be the network with vertex set $V_L\cup\{\partial_L\}$, where $\partial_L$ is a new vertex, in which every edge of $\Gamma$ with
+both endpoints in $V_L$ is kept, every edge with exactly one endpoint $x\in V_L$ becomes an edge from $x$ to $\partial_L$ with
+the same conductance, and the other edges are removed. Every edge of $\Gamma[V_L]$ and of $\Gamma^{\mathrm W}_L$ is an
+edge of $\Gamma$. So the uniform spanning trees of these networks are random elements of $\{0,1\}^E$, with the edges
+that are not present in the network set to $0$. We use the product topology on $\{0,1\}^E$; a sequence of probability
+measures converges weakly if and only if the probability of every \emph{cylinder event}, an event that depends on
+finitely many coordinates, converges. A cylinder event depends on a finite set of edges, which lies in $\Gamma[V_L]$
+for all large $L$.
+
+The weak limits $\mathrm{FSF}_\Gamma=\lim_L\mathrm{UST}_{\Gamma[V_L]}$ and $\mathrm{WSF}_\Gamma=\lim_L\mathrm{UST}
+_{\Gamma^{\mathrm W}_L}$ exist and do not depend on the exhaustion~\cite{BLPS}, \cite[Chapter~10]{LP}. A function
+$h:V\to\mathbb R$ is \emph{harmonic} if $h(x)=\pi(x)^{-1}\sum_{e=\{x,y\}}c(e)h(y)$ for every $x$, and $\mathcal D(h)$
+is defined as above.
+
+\begin{theorem}[{\cite[Theorem~7.3]{BLPS}}]\label{thm:blps}
+$\mathrm{FSF}_\Gamma=\mathrm{WSF}_\Gamma$ if and only if every harmonic function $h$ on $\Gamma$ with $\mathcal
+D(h)<\infty$ is constant.
+\end{theorem}
+
+We use Theorem~\ref{thm:blps} through the following lemma, which reduces it to bounded harmonic functions.
+
+\begin{lemma}\label{lem:liouville}
+Let $\Gamma$ be an infinite network on which every bounded harmonic function is constant. Then every harmonic function
+$h$ with $\mathcal D(h)<\infty$ is constant, and therefore $\mathrm{FSF}_\Gamma=\mathrm{WSF}_\Gamma$.
+\end{lemma}
+
+\begin{proof}
+For $f_1,f_2:V\to\mathbb R$ with $\mathcal D(f_1),\mathcal D(f_2)<\infty$ put $\langle f_1,f_2\rangle=\sum_ec(e)\,df_1(e)\,df_2(e)$,
+which converges absolutely by the Cauchy--Schwarz inequality. If $\zeta$ is finitely supported and $f$ is harmonic at
+every vertex of the support of $\zeta$, then
+\begin{equation}\label{eq:parts}
+\langle f,\zeta\rangle=\sum_{x\in V}\zeta(x)\sum_{e=\{x,y\}}c(e)\bigl(f(x)-f(y)\bigr)=0 .
+\end{equation}
+The first equality is a rearrangement of a finite sum, since $\zeta$ is finitely supported and $\Gamma$ is locally
+finite.
+
+Let $h$ be harmonic with $\mathcal D(h)<\infty$. Fix $M>0$ and let $h_M=\max(-M,\min(h,M))$. Then $|dh_M(e)|\le|dh(e)|$
+for every edge, so $\mathcal D(h_M)\le\mathcal D(h)$. Let $V_k$ be an exhaustion. Since $\Gamma$ is infinite and
+connected, the network random walk started in the finite set $V_k$ leaves it almost surely; let $\tau_{V\setminus V_k}$ be the exit
+time. Define $\tilde h_k(x)=\mathbb E_x[h_M(X_{\tau_{V\setminus V_k}})]$. Then $\tilde h_k=h_M$ off $V_k$, $\tilde h_k$ is harmonic at every vertex of $V_k$,
+and $|\tilde h_k|\le M$. The function $\zeta=\tilde h_k-h_M$ is supported in $V_k$, so $\mathcal D(\tilde h_k)<\infty$, and
+by~\eqref{eq:parts} $\langle \tilde h_k,\zeta\rangle=0$. Hence $\mathcal D(h_M)=\mathcal D(\tilde h_k)+\mathcal D(\zeta)\ge
+\mathcal D(\tilde h_k)$. Also by~\eqref{eq:parts}, $\langle h,\tilde h_k\rangle=\langle h,h_M\rangle$ for every $k$.
+
+Since $|\tilde h_k|\le M$ and $V$ is countable, a subsequence $\tilde h_{k_i}$ converges pointwise to some $\tilde h$. Each $x$ lies in
+$V_{k_i}$ for large $i$, and the harmonic equation at $x$ is a finite sum, so $\tilde h$ is harmonic. It is bounded, hence
+constant, so $d\tilde h\equiv0$. Let $\varepsilon>0$ and choose a finite set $F\subseteq E$ with $\sum_{e\notin F}c(e)dh(e)^2<
+\varepsilon^2$. Then
+\[
+|\langle h,\tilde h_{k_i}\rangle|\le\Bigl|\sum_{e\in F}c(e)\,dh(e)\,d\tilde h_{k_i}(e)\Bigr|+\varepsilon\,\mathcal D(\tilde h_{k_i})^{1/2}
+\le\Bigl|\sum_{e\in F}c(e)\,dh(e)\,d\tilde h_{k_i}(e)\Bigr|+\varepsilon\,\mathcal D(h)^{1/2}.
+\]
+The finite sum tends to $0$. Hence $\langle h,h_M\rangle=\lim_i\langle h,\tilde h_{k_i}\rangle=0$.
+
+This holds for every $M$. As $M\to\infty$, $c(e)dh(e)dh_M(e)\to c(e)dh(e)^2$ for every edge, with
+$|c(e)dh(e)dh_M(e)|\le c(e)dh(e)^2$. By dominated convergence $0=\langle h,h_M\rangle\to\mathcal D(h)$. So $dh\equiv0$,
+and $h$ is constant because $\Gamma$ is connected. The last assertion is Theorem~\ref{thm:blps}.
+\end{proof}
+
+\section{One half and the joined network}\label{sec:general}
+
+\subsection*{Setting}
+Throughout this section $\Gamma=(V,E,c)$ is an infinite network, $o\in V$, and $(V_L)_{L\ge1}$ is an exhaustion with
+$o\in V_1$. Write $\Gamma_L=\Gamma^{\mathrm W}_L$ and $\partial=\partial_L$ for its added vertex, the \emph{sink}. Let
+\[
+\mu_L=\mathrm{UST}_{\Gamma_L},\qquad \nu_L=\mathrm{USF}^{o,\partial}_{\Gamma_L},\qquad R_L=R(o\leftrightarrow \partial;\Gamma_L).
+\]
+So $\nu_L$ is the law of a random separating forest for $o$ and the sink. Both are probability measures on
+$\{0,1\}^E$, and $\mu_L$ converges weakly to $\mu=\mathrm{WSF}_\Gamma$. By compactness of $\{0,1\}^E$, every
+subsequence of $(\nu_L)$ has a weakly convergent subsequence; call its limit a \emph{separated limit} $\nu$.
+
+Let $E_1\subseteq E_2\subseteq\cdots$ be finite sets of edges with union $E$. Let $\mathcal F_n$ be the
+$\sigma$-algebra generated by the coordinates in $E_n$. An \emph{atom} of $\mathcal F_n$ is an event $\{\mathfrak
+F\cap E_n=S\}$ with $S\subseteq E_n$; we identify it with $S$. For $S\subseteq E_n$ and $L$ such that every edge of
+$E_n$ has both endpoints in $V_L$, put $Q_{L,S}=(\Gamma_L/S)\setminus(E_n\setminus S)$, and let $\hat o$ be the image
+of $o$ in $Q_{L,S}$. Let $\kappa_n:\{S\subseteq E_n\}\to[0,\infty)$ be functions, also viewed as
+$\mathcal F_n$-measurable random variables. We assume:
+\begin{enumerate}
+\item[(A1)] $R_L\to R$ as $L\to\infty$, for some $R<\infty$.
+\item[(A2)] For every $n$ there is $L_n$ such that for all $L\ge L_n$ every edge of $E_n$ has both endpoints in $V_L$,
+and $C(\hat o\leftrightarrow \partial;Q_{L,S})\le\kappa_n(S)$ for every acyclic $S\subseteq E_n$ for which $Q_{L,S}$ is
+connected.
+\item[(A3)] $\mathbb E_{\mu_L}[\kappa_n]\le K$ for all $n$ and all $L\ge L_n$, for some $K<\infty$.
+\end{enumerate}
+In (A2) the sink is not an endpoint of an edge of $E_n$, so it is not identified with $\hat o$, and $\hat o\ne \partial$.
+The network $\Gamma_L$ is obtained from $\Gamma_{L+1}$ by identifying the vertices of $V_{L+1}\setminus V_L$ with
+the sink and removing loops. By Rayleigh monotonicity $R_L\le R_{L+1}$, so $R_L$ is nondecreasing and $R\ge R_1>0$
+under (A1).
+
+\begin{proposition}\label{prop:half}
+Assume \textup{(A1)--(A3)}. Then $\mu\ll\nu$ for every separated limit $\nu$, and the density $Z=d\mu/d\nu$ satisfies
+$\mathbb E_\nu[Z^2]\le RK$.
+\end{proposition}
+
+\begin{proof}
+Fix $n$, $L\ge L_n$ and an atom $S\subseteq E_n$, and write $Q=Q_{L,S}$. If $S$ contains a cycle, then $\mu_L(S)=
+\nu_L(S)=0$ by Lemma~\ref{lem:atom}(i). Let $S$ be acyclic. The vertex $o$ and the sink are not joined by a path in $S$,
+since no edge of $E_n$ meets the sink. By Lemma~\ref{lem:atom}(ii),(iii),
+\[
+\mu_L(S)=\frac{c(S)\mathcal Z(Q)}{\mathcal Z(\Gamma_L)},\qquad
+\nu_L(S)=\frac{c(S)\mathcal Z(Q;\hat o,\partial)}{\mathcal Z(\Gamma_L;o,\partial)} .
+\]
+If $Q$ is disconnected, then $\mu_L(S)=0$. If $Q$ is connected, Lemma~\ref{lem:twoterminal} applied to $Q$ and to
+$\Gamma_L$ gives $\nu_L(S)>0$ and
+\[
+\frac{\mu_L(S)}{\nu_L(S)}=\frac{\mathcal Z(Q)}{\mathcal Z(Q;\hat o,\partial)}\cdot\frac{\mathcal Z(\Gamma_L;o,\partial)}{\mathcal
+Z(\Gamma_L)}=\frac{R_L}{R(\hat o\leftrightarrow \partial;Q)}=R_L\,C(\hat o\leftrightarrow \partial;Q)\le R_L\,\kappa_n(S),
+\]
+by (A2). In all cases
+\begin{equation}\label{eq:atombound}
+\mu_L(S)\le R_L\,\kappa_n(S)\,\nu_L(S)\qquad(S\subseteq E_n,\ L\ge L_n).
+\end{equation}
+Let $\nu$ be the limit of $\nu_{L_i}$. Each atom is a cylinder event, so letting $L=L_i\to\infty$ in~\eqref{eq:atombound}
+and using (A1) gives $\mu(S)\le R\kappa_n(S)\nu(S)$. In particular $\nu(S)=0$ implies $\mu(S)=0$. Define $Z_n(S)=
+\mu(S)/\nu(S)$ if $\nu(S)>0$ and $Z_n(S)=0$ otherwise. Then $Z_n$ is $\mathcal F_n$-measurable, $\mu(A)=\mathbb
+E_\nu[Z_n\mathbf 1_A]$ for every $A\in\mathcal F_n$, and
+\[
+\mathbb E_\nu[Z_n^2]=\sum_{S:\ \nu(S)>0}\mu(S)Z_n(S)\le R\sum_S\mu(S)\kappa_n(S)=R\,\mathbb E_\mu[\kappa_n]
+=R\lim_{L\to\infty}\mathbb E_{\mu_L}[\kappa_n]\le RK .
+\]
+The limit exists because $\kappa_n$ depends on the finitely many edges of $E_n$. For $A\in\mathcal F_n$ we have
+$\mathbb E_\nu[Z_{n+1}\mathbf 1_A]=\mu(A)=\mathbb E_\nu[Z_n\mathbf 1_A]$, so $(Z_n)$ is a martingale under $\nu$ with
+respect to $(\mathcal F_n)$. It is bounded in $L^2(\nu)$, so it converges in $L^2(\nu)$ to some $Z$ with $\mathbb
+E_\nu[Z^2]\le RK$. For $A\in\mathcal F_n$, $\mathbb E_\nu[Z\mathbf 1_A]=\lim_m\mathbb E_\nu[Z_m\mathbf 1_A]=\mu(A)$.
+The union of the $\mathcal F_n$ is closed under intersections and generates the Borel $\sigma$-algebra of
+$\{0,1\}^E$, since $\bigcup_nE_n=E$. By the $\pi$--$\lambda$ theorem $\mu(A)=\mathbb E_\nu[Z\mathbf 1_A]$ for every
+Borel set $A$.
+\end{proof}
+
+\subsection*{The joined network}
+Let $\Gamma^{(1)}$ and $\Gamma^{(2)}$ be two disjoint copies of $\Gamma$, with copies $o_1,o_2$ of $o$, and let
+$\Gamma^{\bowtie}$ be their union together with one new edge $b$ of conductance $1$ between $o_1$ and $o_2$. We write
+configurations on $\Gamma^{\bowtie}$ as triples $(\omega_b,\omega_1,\omega_2)\in\{0,1\}\times\{0,1\}^E\times\{0,1\}^E$,
+and $\delta_1,\delta_0$ for the point masses on $\omega_b=1$ and $\omega_b=0$.
+
+\begin{proposition}\label{prop:join}
+Assume \textup{(A1)} and that $\mathrm{FSF}_\Gamma=\mathrm{WSF}_\Gamma=\mu$. Let $\nu$ be any separated limit. Then
+\[
+\mathrm{FSF}_{\Gamma^{\bowtie}}=\delta_1\otimes\mu\otimes\mu,\qquad
+\mathrm{WSF}_{\Gamma^{\bowtie}}=\frac1{1+2R}\,\delta_0\otimes\mu\otimes\mu+\frac R{1+2R}\,\delta_1\otimes
+\bigl(\nu\otimes\mu+\mu\otimes\nu\bigr).
+\]
+In particular $\mathrm{WSF}_{\Gamma^{\bowtie}}(b\notin\mathfrak F)=1/(1+2R)>0=\mathrm{FSF}_{\Gamma^{\bowtie}}(b\notin
+\mathfrak F)$. If moreover $\mu\ll\nu$, then $\mathrm{FSF}_{\Gamma^{\bowtie}}\ll\mathrm{WSF}_{\Gamma^{\bowtie}}$.
+\end{proposition}
+
+\begin{proof}
+Use the exhaustion $V^{\bowtie}_L=V^{(1)}_L\cup V^{(2)}_L$ of $\Gamma^{\bowtie}$, where $V^{(i)}_L$ is the copy of
+$V_L$ in $\Gamma^{(i)}$. It is an exhaustion, since $b$ joins the two connected induced copies.
+
+\emph{Free.} In $\Gamma^{\bowtie}[V^{\bowtie}_L]$ the edge $b$ is a bridge, so every spanning tree contains it, and a
+set $t\ni b$ is a spanning tree if and only if $t\setminus\{b\}$ is the union of spanning trees of the two copies of
+$\Gamma[V_L]$. The weight is multiplicative and $c(b)=1$. So $\mathrm{UST}_{\Gamma^{\bowtie}[V^{\bowtie}_L]}=\delta_1
+\otimes\mathrm{UST}_{\Gamma[V_L]}\otimes\mathrm{UST}_{\Gamma[V_L]}$, and the limit is $\delta_1\otimes\mu\otimes\mu$,
+because cylinder probabilities of product measures are products of cylinder probabilities.
+
+\emph{Wired.} The wired network $\Gamma^{\bowtie}_L$ consists of two copies $\Gamma^{(1)}_L,\Gamma^{(2)}_L$ of
+$\Gamma_L$ that share only their sink $\partial$, together with $b$. Let $n_i=|V^{(i)}_L|$, so $\Gamma^{(i)}_L$ has $n_i+1$
+vertices and $\Gamma^{\bowtie}_L$ has $n_1+n_2+1$. Let $t$ be a set of edges of $\Gamma^{\bowtie}_L$, and let $t_i$ be
+the set of its edges in $\Gamma^{(i)}_L$.
+
+If $b\notin t$, then $t$ is a spanning tree if and only if each $t_i$ is a spanning tree of $\Gamma^{(i)}_L$. Indeed,
+if $t$ is a spanning tree, each $t_i$ is acyclic, so $|t_i|\le n_i$, and $|t_1|+|t_2|=n_1+n_2$ forces $|t_i|=n_i$; an
+acyclic set of $n_i$ edges on $n_i+1$ vertices is a spanning tree. Conversely, two trees that share exactly one vertex
+form a tree.
+
+If $b\in t$, then $t$ is a spanning tree if and only if, for one $i\in\{1,2\}$, $t_i$ is a spanning tree of
+$\Gamma^{(i)}_L$ and $t_{3-i}$ is a separating forest for $o_{3-i}$ and $\partial$ in $\Gamma^{(3-i)}_L$. Indeed, let $t$ be a
+spanning tree. Each $t_i$ is acyclic and $|t_1|+|t_2|=n_1+n_2-1$, so one of them, say $t_1$, has $n_1$ edges and is a
+spanning tree, and $t_2$ is acyclic with $n_2-1$ edges, hence has exactly two components. If $o_2$ were joined to $\partial$
+in $t_2$, the path from $o_1$ to $\partial$ in $t_1$, the path from $\partial$ to $o_2$ in $t_2$ and $b$ would form a cycle. So
+$t_2$ is a separating forest. Conversely, given such $t_1,t_2$, the set $t_1\cup t_2\cup\{b\}$ has $n_1+n_2$ edges, and
+it is connected: $t_1$ connects $\Gamma^{(1)}_L$, the component of $\partial$ in $t_2$ is attached to it at $\partial$, and the
+component of $o_2$ is attached through $b$. So it is a spanning tree.
+
+The weights are multiplicative and $c(b)=1$. Writing $\mathcal Z=\mathcal Z(\Gamma_L)$ and $\mathcal
+Z'=\mathcal Z(\Gamma_L;o,\partial)=R_L\mathcal Z$ (Lemma~\ref{lem:twoterminal}), we get $\mathcal
+Z(\Gamma^{\bowtie}_L)=\mathcal Z^2+2\mathcal Z\mathcal Z'$ and
+\[
+\mathrm{UST}_{\Gamma^{\bowtie}_L}=\frac1{1+2R_L}\,\delta_0\otimes\mu_L\otimes\mu_L+\frac{R_L}{1+2R_L}\,
+\delta_1\otimes\bigl(\nu_L\otimes\mu_L+\mu_L\otimes\nu_L\bigr).
+\]
+Let $\nu=\lim_i\nu_{L_i}$. Along $L=L_i$ the right side converges weakly to the claimed mixture, by (A1) and because
+cylinder probabilities of product measures are products. The left side converges to
+$\mathrm{WSF}_{\Gamma^{\bowtie}}$. This proves the formula for $\mathrm{WSF}_{\Gamma^{\bowtie}}$; it holds for every
+separated limit.
+
+Finally assume $\mu\ll\nu$ with density $Z$. Then $\mu\otimes\mu\ll\nu\otimes\mu$ with density
+$(\omega_1,\omega_2)\mapsto Z(\omega_1)$, by Fubini's theorem. If $\mathrm{WSF}_{\Gamma^{\bowtie}}(A)=0$, then
+$(\delta_1\otimes\nu\otimes\mu)(A)=0$, because $R/(1+2R)>0$. Hence $\mathrm{FSF}_{\Gamma^{\bowtie}}(A)=(\delta_1\otimes
+\mu\otimes\mu)(A)=0$.
+\end{proof}
+
+\begin{remark}\label{rem:unique}
+Under \textup{(A1)} alone the separated limit is unique, so $\nu_L$ converges weakly to it. Indeed, the part of the
+proof of Proposition~\ref{prop:join} concerning $\mathrm{WSF}_{\Gamma^{\bowtie}}$ uses only (A1). Restrict that formula
+to $\{b\in\mathfrak F\}$ and project onto the coordinates $\omega_1$ of $\Gamma^{(1)}$. The result is
+$\frac R{1+2R}(\nu+\mu)$, and the left side does not depend on the subsequence. So every separated limit $\nu$ is the
+same measure, and by compactness every subsequence of $(\nu_L)$ has a further subsequence converging to it. From now
+on $\nu$ denotes this limit, the \emph{separated limit}.
+\end{remark}
+
+\section{The weighted network}\label{sec:weighted}
+
+Let $H$, $\Lambda_j$, $N_j=4^j$, $c_j$ and $o$ be as in the introduction, and write $|x|=j$ for $x\in\Lambda_j$. We
+use the exhaustion $V_L=\Lambda_0\cup\dots\cup\Lambda_{L-1}$; each $H[V_L]$ is connected. In $H_L=H^{\mathrm W}_L$ the
+sink $\partial$ replaces $\bigcup_{k\ge L}\Lambda_k$, and each vertex of $\Lambda_{L-1}$ is joined to $\partial$ by $N_L$ edges of
+conductance $c_{L-1}$. A vertex $x\in\Lambda_k$ with $k\ge1$ has total conductance $N_{k-1}c_{k-1}=2^{k-1}/N_k$ towards
+$\Lambda_{k-1}$ and $N_{k+1}c_k=2^k/N_k$ towards $\Lambda_{k+1}$. The total conductance of all edges between
+$\Lambda_k$ and $\Lambda_{k+1}$ is $N_kN_{k+1}c_k=2^k$.
+
+\begin{lemma}\label{lem:harmH}
+Every harmonic function on $H$ is constant. Hence $\mathrm{FSF}_H=\mathrm{WSF}_H$.
+\end{lemma}
+
+\begin{proof}
+Let $h$ be harmonic. For $x\in\Lambda_k$, $k\ge1$, the harmonic equation reads
+$h(x)=\frac13\bar h_{k-1}+\frac23\bar h_{k+1}$, where $\bar h_i$ is the average of $h$ over $\Lambda_i$. The right side
+does not depend on $x$, so $h$ is constant on each $\Lambda_k$; let $h_k$ be its value, and $h_0=h(o)$. At $o$ the
+equation reads $h_0=h_1$. For $k\ge1$ it reads $h_k=\frac13h_{k-1}+\frac23h_{k+1}$, that is,
+$h_{k+1}-h_k=\frac12(h_k-h_{k-1})$. By induction all differences vanish, so $h$ is constant. The second assertion
+follows from Theorem~\ref{thm:blps}.
+\end{proof}
+
+For $n\ge1$ let $E_n$ be the set of edges of $H$ with both endpoints in $\Lambda_0\cup\dots\cup\Lambda_n$. For
+$S\subseteq E_n$ let $\mathcal C_0(S)$ be the vertex set of the connected component of $o$ in the graph with vertex set
+$\Lambda_0\cup\dots\cup\Lambda_n$ and edge set $S$, and put
+\[
+m_n(S)=|\mathcal C_0(S)\cap\Lambda_n|,\qquad B_n(S)=\frac{2^nm_n(S)}{N_n}=2^{-n}m_n(S),\qquad r_{n,L}=\sum_{k=n+1}^{L-1}2^{-k}.
+\]
+The \emph{observed components} of $S$ are the connected components of that graph.
+
+\begin{lemma}\label{lem:resH}
+For every $L\ge1$, $R_L=\sum_{k=0}^{L-1}2^{-k}$. Let $n\ge1$, $L\ge n+2$, let $S\subseteq E_n$ be acyclic, and let
+$Q=Q_{L,S}$.
+\begin{enumerate}
+\item[(i)] If $m_n(S)=0$, then $\mu_L(S)=0$.
+\item[(ii)] If $m_n(S)\ge1$ and some observed component of $S$ does not meet $\Lambda_n$, then $\mu_L(S)=\nu_L(S)=0$.
+\item[(iii)] Otherwise $Q$ is connected and $R(\hat o\leftrightarrow \partial;Q)=B_n(S)^{-1}+r_{n,L}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The vertices of $Q$ are the images of the observed components, the vertices of $\Lambda_{n+1},\dots,\Lambda_{L-1}$, and
+$\partial$. The edges of $H_L$ that are not in $E_n$ and meet an observed component $\mathcal C$ are the edges from $\mathcal C\cap\Lambda_n$
+to $\Lambda_{n+1}$. So the image of $\mathcal C$ is isolated in $Q$ if $\mathcal C\cap\Lambda_n=\emptyset$.
+
+(i) If $m_n(S)=0$, then $\hat o$ is isolated, $Q$ is disconnected, and $\mu_L(S)=0$ by Lemma~\ref{lem:atom}(ii).
+(ii) If $\mathcal C\ne \mathcal C_0(S)$ does not meet $\Lambda_n$, its image is isolated and differs from $\hat o$ and $\partial$. Then $Q$ is
+disconnected, and a spanning forest of $Q$ with only two components cannot exist, so $\mu_L(S)=\nu_L(S)=0$ by
+Lemma~\ref{lem:atom}.
+
+(iii) The vertices of $\Lambda_{n+1}\cup\dots\cup\Lambda_{L-1}\cup\{\partial\}$ are connected among themselves, and every
+observed component is joined to $\Lambda_{n+1}$, so $Q$ is connected. Let $\varphi$ be the potential in $Q$ of the
+unit current from $\hat o$ to $\partial$, with $\varphi(\partial)=0$; it is unique and $\varphi(\hat o)=R(\hat o\leftrightarrow
+\partial;Q)$. Fix $k\in\{n+1,\dots,L-1\}$. Every vertex of $\Lambda_k$ has one edge of conductance $c_{k-1}$ to each
+vertex of $\Lambda_{k-1}$, or to the image of each vertex of $\Lambda_n$ if $k=n+1$, and one edge of conductance $c_k$
+to each vertex of $\Lambda_{k+1}$, or $N_L$ edges to $\partial$ if $k=L-1$. So every permutation of $\Lambda_k$ that fixes the
+other vertices is an automorphism of $Q$ fixing $\hat o$ and $\partial$. By uniqueness $\varphi$ is invariant, so it equals a
+constant $\varphi_k$ on $\Lambda_k$. Put $\varphi_L=\varphi(\partial)=0$. The image $\hat c$ of an observed component other
+than $\mathcal C_0(S)$ has edges only to $\Lambda_{n+1}$. It carries no source, so $\varphi(\hat c)=\varphi_{n+1}$, and no current
+flows through its edges. The current out of $\hat o$ is $1$, and it flows through the $m_n(S)N_{n+1}$ edges from $\hat o$
+to $\Lambda_{n+1}$, of total conductance $m_n(S)N_{n+1}c_n=B_n(S)$. So $\varphi(\hat o)-\varphi_{n+1}=1/B_n(S)$. For
+$n+1\le k\le L-1$, the current across the edges between $\Lambda_k$ and $\Lambda_{k+1}$ (or $\partial$) is $1$, by
+conservation of current on the set of vertices before it, and their total conductance is $2^k$; so
+$\varphi_k-\varphi_{k+1}=2^{-k}$. Summing gives~(iii). For the first claim, let $\varphi$ be the potential of the unit current from $o$ to $\partial$ in $H_L$, $L\ge1$. The same
+symmetry argument shows that $\varphi$ is constant on each $\Lambda_k$, $1\le k\le L-1$, and the current across the
+edges between $\Lambda_k$ and $\Lambda_{k+1}$ (or $\partial$), of total conductance $2^k$, is $1$ for $0\le k\le L-1$.
+So $R_L=\varphi(o)=\sum_{k=0}^{L-1}2^{-k}$.
+\end{proof}
+
+\begin{lemma}\label{lem:greenH}
+For $n\ge1$ and $L\ge n+1$, $\mathbb E_{\mu_L}[B_n]\le13-6\cdot2^{-n}$.
+\end{lemma}
+
+\begin{proof}
+Let $v\in\Lambda_n$. If $v\in \mathcal C_0(\mathfrak F\cap E_n)$, the path from $o$ to $v$ in the spanning tree uses only edges
+of $E_n$, none of which meets $\partial$, so it does not visit $\partial$. By Lemma~\ref{lem:wilson} with $v_0=\partial$, the probability of
+this is at most the probability that independent network random walks $X$ from $o$ and $Y$ from $v$ on $H_L$, stopped
+at $\partial$, visit a common vertex other than $\partial$. That is at most the expected number of pairs of times at which they are at
+the same vertex $u\ne \partial$, which is $\sum_{u\in V_L}\mathcal G_L(o,u)\mathcal G_L(v,u)$, where $\mathcal G_L(x,u)$ is
+the expected number of visits to $u$ before hitting $\partial$. Before hitting $\partial$ the walk on $H_L$ is the walk on $H$
+before hitting $\bigcup_{k\ge L}\Lambda_k$. So $\mathcal G_L(x,u)\le\mathcal G(x,u)$, the expected number of visits to
+$u$ of the network random walk on $H$ from $x$.
+
+We compute $\mathcal G$. By the description of conductances above, $|X_t|$ is a Markov chain on $\{0,1,2,\dots\}$
+that moves from $0$ to $1$ and from $k\ge1$ to $k+1$ with probability $2/3$ and to $k-1$ with probability $1/3$.
+Moreover, given the past and $|X_{t+1}|=k'$, the vertex $X_{t+1}$ is uniform on $\Lambda_{k'}$, because all edges
+from a vertex to $\Lambda_{k'}$ have the same conductance. Hence $\Pp_x(X_t=u)=\Pp_x(|X_t|=j)/N_j$ for $t\ge1$ and
+$u\in\Lambda_j$. For the level chain, the probability of ever hitting $k-1$ from $k\ge1$ is $\frac{1/3}{2/3}=\frac12$
+(gambler's ruin for the walk with steps $+1$ with probability $2/3$ and $-1$ with probability $1/3$, which is what the
+chain is above $k-1$). The chain leaves every finite set almost surely, since from every state it moves up with
+probability at least $2/3$; so it hits every $j\ge n$ from $n$, and it hits $j<n$ from $n$ with probability
+$2^{j-n}$. Its return probability to $0$ is $\frac12$, and to $k\ge1$ it is $\frac13+\frac23\cdot\frac12=\frac23$.
+So the expected number of visits to $j$ starting from $j$ is $g_0=2$ and $g_j=3$ for $j\ge1$, and starting from $n$
+it is $\bar g(n,j)=\min(1,2^{j-n})g_j$. Therefore, for $x\in\Lambda_n$ and $u\in\Lambda_j$,
+\[
+\mathcal G(x,u)=\mathbf 1[u=x]+\frac{\bar g(n,j)-\mathbf 1[j=n]}{N_j},\qquad
+\mathcal G(o,u)=\frac{g_j}{N_j},\qquad \sum_{v\in\Lambda_n}\mathcal G(v,u)=\frac{N_n\,\bar g(n,j)}{N_j}.
+\]
+Summing over $v\in\Lambda_n$,
+\[
+\mathbb E_{\mu_L}[m_n]\le\sum_{j\ge0}\sum_{u\in\Lambda_j}\frac{g_j}{N_j}\cdot\frac{N_n\bar g(n,j)}{N_j}
+=N_n\sum_{j\ge0}\frac{g_j^2\min(1,2^{j-n})}{N_j}.
+\]
+Multiply by $2^{-n}$ and use $N_n=4^n$. The term $j=0$ gives $4$, the terms $1\le j\le n$ give
+$\sum_{j=1}^n9\cdot2^{-j}=9-9\cdot2^{-n}$, and the terms $j>n$ give $9\cdot2^n\sum_{j>n}4^{-j}=3\cdot2^{-n}$. The sum
+is $13-6\cdot2^{-n}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weighted}]
+Apply Section~\ref{sec:general} to $\Gamma=H$ with $E_n$ as above and $\kappa_n=B_n$. By Lemma~\ref{lem:resH},
+(A1) holds with $R=2$. For (A2) take $L_n=n+2$: if $Q_{L,S}$ is connected, Lemma~\ref{lem:resH}(iii) gives $C(\hat
+o\leftrightarrow \partial;Q)\le B_n(S)$. (Alternatively, the Dirichlet principle with the function equal to $1$ at $\hat o$
+and $0$ elsewhere gives the same bound.) By Lemma~\ref{lem:greenH}, (A3) holds with $K=13$. By
+Proposition~\ref{prop:half}, $\mu\ll\nu$ for the separated limit $\nu$ (Remark~\ref{rem:unique}), with $\mathbb E_\nu[(d\mu/d\nu)^2]\le26$.
+By Lemma~\ref{lem:harmH}, $\mathrm{FSF}_H=\mathrm{WSF}_H$. The network $G$ is $H^{\bowtie}$, so
+Proposition~\ref{prop:join} gives $\mathrm{FSF}_G(b\in\mathfrak F)=1$, $\mathrm{WSF}_G(b\in\mathfrak
+F)=2R/(1+2R)=4/5$, and $\mathrm{FSF}_G\ll\mathrm{WSF}_G$.
+\end{proof}
+
+On $H$ the density can be written down exactly on every finite observation. For $n\ge1$ and $S\subseteq E_n$ put
+\[
+\rho_n(S)=\frac{2B_n(S)}{1+2^{-n}B_n(S)} .
+\]
+
+\begin{proposition}\label{prop:exact}
+Let $\nu$ be the separated limit for $H$, and $n\ge1$. Then $\mu(S)=\rho_n(S)\,\nu(S)$ for every $S\subseteq E_n$.
+Moreover, $\mu$-almost surely $2^{-n}m_n(\mathfrak F\cap E_n)$ converges to a finite positive limit.
+\end{proposition}
+
+\begin{proof}
+For $L\ge n+2$, Lemma~\ref{lem:resH} and the first display in the proof of Proposition~\ref{prop:half} give
+$\mu_L(S)=R_LB_n(S)\nu_L(S)/(1+r_{n,L}B_n(S))$ for every $S\subseteq E_n$: in case~(iii) this is $\mu_L(S)/\nu_L(S)=
+R_L/R(\hat o\leftrightarrow \partial;Q)$, and in cases (i), (ii) and for cyclic $S$ both sides vanish. Let $L\to\infty$; then $R_L\to2$ and $r_{n,L}\to2^{-n}$, which proves the first claim. So the
+martingale $Z_n$ of the proof of Proposition~\ref{prop:half} equals $\rho_n$ on every atom of positive $\nu$-mass, and
+$\mu$-almost surely the observed atom has positive $\mu$-mass, hence positive $\nu$-mass. The martingale converges
+$\nu$-almost surely to $Z=d\mu/d\nu$, which is finite $\nu$-almost surely; as $\mu\ll\nu$, both facts hold
+$\mu$-almost surely, and $\mu(Z=0)=\mathbb E_\nu[Z\mathbf 1\{Z=0\}]=0$. Since $\rho_n<2^{n+1}$, we can solve for
+$B_n=\rho_n/(2-2^{-n}\rho_n)$. As $n\to\infty$, $\rho_n\to Z$ and $2^{-n}\rho_n\to0$ $\mu$-almost surely, so
+$B_n=2^{-n}m_n\to Z/2\in(0,\infty)$.
+\end{proof}
+
+\section{Subdividing edges}\label{sec:subdivide}
+
+Let $\mathcal N=(V,E,c)$ be a network and $E_*\subseteq E$ a set of edges such that $\ell(e)=1/c(e)$ is a positive
+integer for every $e\in E_*$. Let $\widehat{\mathcal N}$ be obtained by replacing each $e\in E_*$ by a path $P_e$ of
+$\ell(e)$ edges of conductance $1$ between the endpoints of $e$, with $\ell(e)-1$ new interior vertices that belong to
+no other edge. The other edges are unchanged. Let $\widehat E$ be the edge set of $\widehat{\mathcal N}$. We define a
+probability kernel $\Xi$ from $\{0,1\}^E$ to $\{0,1\}^{\widehat E}$. Given $\omega$, the edges outside
+$\bigcup_eP_e$ copy $\omega$. For $e\in E_*$ with $\omega(e)=1$, all edges of $P_e$ are present. For $e\in E_*$ with
+$\omega(e)=0$, exactly one edge of $P_e$ is absent and the others are present; the absent edge is chosen uniformly at
+random, independently for different $e$. For a measure $\mathbf P$ on $\{0,1\}^E$ let $\Xi\mathbf P=\int\Xi(\omega,\cdot)\,\mathbf P(d\omega)$.
+If $\mathbf P\ll\mathbf Q$, then $\Xi\mathbf P\ll\Xi\mathbf Q$: if $\Xi\mathbf Q(A)=0$, then $\Xi(\omega,A)=0$ for $\mathbf Q$-almost every $\omega$,
+hence for $\mathbf P$-almost every $\omega$.
+
+\begin{lemma}\label{lem:subdivide}
+\begin{enumerate}
+\item[(i)] If $\mathcal N$ is finite and connected, then $\mathrm{UST}_{\widehat{\mathcal N}}=\Xi\,\mathrm{UST}
+_{\mathcal N}$.
+\item[(ii)] If $\mathcal N$ is infinite, then $\mathrm{FSF}_{\widehat{\mathcal N}}=\Xi\,\mathrm{FSF}_{\mathcal N}$ and
+$\mathrm{WSF}_{\widehat{\mathcal N}}=\Xi\,\mathrm{WSF}_{\mathcal N}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $\hat t$ be a spanning tree of $\widehat{\mathcal N}$ and $e\in E_*$. At most one edge of $P_e$ is absent from
+$\hat t$: if two were absent, the interior vertices of $P_e$ between them would be joined to no other vertex. Let
+$t$ consist of the edges of $\hat t$ outside $\bigcup_eP_e$ and the edges $e\in E_*$ with $P_e\subseteq\hat t$. A
+cycle in $t$ would give a cycle in $\hat t$, by replacing each $e\in E_*$ by $P_e$. Let $x,y\in V$. The path from $x$
+to $y$ in $\hat t$ ends at vertices of $V$, and interior vertices of $P_e$ have degree $2$; so whenever it enters
+the interior of some $P_e$ it runs through all of $P_e$. Hence it is the lift of a path in $t$, and $t$ is a spanning
+tree of $\mathcal N$. Conversely, let $t$ be a spanning tree of $\mathcal N$ and choose one edge of $P_e$ for every
+$e\in E_*\setminus t$. Lift $t$ by replacing each $e\in t\cap E_*$ by $P_e$, and add, for each $e\in E_*\setminus t$,
+the edges of $P_e$ other than the chosen one. The result is connected, since every interior vertex of such a $P_e$ is
+joined to an endpoint of $e$, and it has $|V|-1+\sum_{e\in E_*}(\ell(e)-1)=|V(\widehat{\mathcal N})|-1$ edges. So it is
+a spanning tree, and the two constructions are inverse to each other. The weight of $\hat t$ is $\prod_{e\in t\setminus
+E_*}c(e)$. Summing over the $\prod_{e\in E_*\setminus t}\ell(e)$ choices for a fixed $t$ gives
+$\bigl(\prod_{e\in E_*}\ell(e)\bigr)c(t)$, since $\ell(e)=1/c(e)$. The first factor does not depend on $t$. So the
+image of $\mathrm{UST}_{\widehat{\mathcal N}}$ in $\{0,1\}^E$ is $\mathrm{UST}_{\mathcal N}$, and given $t$ the
+choices are independent and uniform. This is~(i).
+
+(ii) Let $(V_L)$ be an exhaustion of $\mathcal N$. Let $\widehat V^{\mathrm F}_L$ consist of $V_L$ and the interior
+vertices of $P_e$ for the $e\in E_*$ with both endpoints in $V_L$, and let $\widehat V^{\mathrm W}_L$ consist of
+$V_L$ and the interior vertices of $P_e$ for the $e\in E_*$ with at least one endpoint in $V_L$. Both are exhaustions
+of $\widehat{\mathcal N}$: the induced networks are connected, since every added interior vertex lies on a path
+attached to a vertex of $V_L$. The network $\widehat{\mathcal N}[\widehat V^{\mathrm F}_L]$ is obtained from $\mathcal
+N[V_L]$ by subdividing the edges of $E_*$, and $\widehat{\mathcal N}^{\mathrm W}_L$, built from $\widehat V^{\mathrm
+W}_L$, is obtained from $\mathcal N^{\mathrm W}_L$ in the same way: a path $P_e$ with one endpoint outside $V_L$ ends
+at the sink, and a path with no endpoint in $V_L$ is removed. Let $\widehat A$ be a cylinder event depending on the
+edges of $P_e$, $e\in F_0$, and on edges in $F_0\setminus E_*$, for a finite $F_0\subseteq E$. Once every edge of $F_0$
+has both endpoints in $V_L$, part~(i) gives $\mathrm{UST}_{\widehat{\mathcal N}[\widehat V^{\mathrm F}_L]}(\widehat
+A)=\sum_\eta\mathrm{UST}_{\mathcal N[V_L]}(\omega|_{F_0}=\eta)\,\Xi(\eta,\widehat A)$, the sum over
+$\eta\in\{0,1\}^{F_0}$, where $\Xi(\eta,\widehat A)$ depends only on $\eta$. The same identity holds for the wired
+networks. Letting $L\to\infty$ and using that the limits do not depend on the exhaustion gives~(ii).
+\end{proof}
+
+\begin{corollary}\label{cor:simple}
+Let $\widehat G$ be obtained from $G$ by replacing every edge between $\Lambda_j$ and $\Lambda_{j+1}$, in both copies of
+$H$, by a path of $1/c_j=4\cdot8^j$ edges of conductance $1$, and keeping $b$. Then $\widehat G$ is a simple graph, and
+$\mathrm{FSF}_{\widehat G}(b\in\mathfrak F)=1$, $\mathrm{WSF}_{\widehat G}(b\in\mathfrak F)=4/5$, and
+$\mathrm{FSF}_{\widehat G}\ll\mathrm{WSF}_{\widehat G}$. The vertices $o_1,o_2$ are the only vertices of degree $5$ in
+$\widehat G$, so every orbit of the automorphism group of $\widehat G$ is finite.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:subdivide} with $E_*$ the set of all edges other than $b$, and use Theorem~\ref{thm:weighted}.
+The edge $b$ is not subdivided, so its probabilities are unchanged. The paths have length at least $4$ and private
+interior vertices, so $\widehat G$ has no multiple edges. In $\widehat G$ the vertex $o_i$ has degree $N_1+1=5$, a
+vertex of $\Lambda_j$ with $j\ge1$ has degree $N_{j-1}+N_{j+1}\ge17$, and interior vertices of paths have degree $2$.
+An automorphism therefore maps $\{o_1,o_2\}$ to itself and preserves the graph distance to it. Since balls are finite,
+every orbit is finite.
+\end{proof}
+
+\section{A graph of maximum degree three}\label{sec:degree3}
+
+\subsection*{Construction}
+For $d\ge1$ let $T(d)$ be the rooted tree defined recursively: $T(1)$ is a single vertex, and for $d\ge2$, $T(d)$
+consists of a root joined to the roots of disjoint copies of $T(\lceil d/2\rceil)$ and $T(\lfloor d/2\rfloor)$. By
+induction, for $d\ge2$ the tree $T(d)$ has exactly $d$ vertices of degree $1$, its \emph{leaves}; its root has degree
+$2$ and its other vertices have degree $3$. Also by induction, if $d\le2^k$ then every vertex of $T(d)$ is at distance
+at most $k$ from the root, since $\lceil d/2\rceil\le2^{k-1}$; so any two vertices are at distance at most $2k$.
+
+Put $\lambda=256$ and $\ell_j=4\lambda\cdot8^j=1024\cdot8^j$ for $j\ge0$. Let $d_0=4$ and $d_j=N_{j-1}+N_{j+1}=17\cdot
+4^{j-1}$ for $j\ge1$. For each $j\ge0$ let $\mathcal B_j$ be a set of $N_j=4^j$ \emph{blocks}. A block
+$\beta\in\mathcal B_j$ is a copy $T_\beta$ of $T(d_j)$, and the blocks of $\mathcal B_{j-1}\cup\mathcal B_{j+1}$
+(with $\mathcal B_{-1}=\emptyset$) are its \emph{neighbours}; there are $d_j$ of them. Fix a bijection between the
+leaves of $T_\beta$ and its neighbours, and write $z(\beta,\beta')$ for the leaf assigned to $\beta'$. For
+$\beta\in\mathcal B_j$ and $\beta'\in\mathcal B_{j+1}$, join $z(\beta,\beta')$ and $z(\beta',\beta)$ by a
+\emph{connector} $\chi(\beta,\beta')$, a path of $\ell_j$ edges whose $\ell_j-1$ interior vertices belong to no other
+edge. The graph $H'$ is the union of all trees $T_\beta$ and all connectors, with unit conductances. Its root $o$ is
+the root of $T_{\beta_o}$, where $\mathcal B_0=\{\beta_o\}$. The \emph{level} of a block in $\mathcal B_j$ is $j$. Let
+$G'=(H')^{\bowtie}$ be two copies of $H'$ with their roots joined by an edge $b$.
+
+Put $\Delta_j=4j+8$. Since $d_0=2^2$ and $d_j\le2^{2j+3}$, any two vertices of $T_\beta$, $\beta\in\mathcal B_j$, are at
+distance at most $4j+6$, hence at most $\Delta_j$, in $T_\beta$. The slack of $2$ is harmless, and we keep $\Delta_j$ to fix the
+constants below.
+
+In $H'$ the root of each $T_\beta$ has degree $2$, the other non-leaf vertices of $T_\beta$ have degree $3$, every
+leaf has degree $2$ (one tree edge and one connector edge), and interior vertices of connectors have degree $2$. In
+$G'$ the roots $o_1,o_2$ have degree $3$. Connectors have length at least $1024$ and private interior vertices, so
+$G'$ is a simple graph of maximum degree three.
+
+We use the exhaustion of $H'$ in which $V_L$ consists of the vertices of the blocks of levels at most $L-1$ and the
+interior vertices of the connectors $\chi(\beta,\beta')$ with $\beta$ of level at most $L-1$. Each $H'[V_L]$ is connected.
+In $H'_L=(H')^{\mathrm W}_L$ the connectors from level $L-1$ end at the sink. For $n\ge1$ let $E_n$ be the set of edges
+of the trees $T_\beta$ with $\beta$ of level at most $n$, and of the connectors $\chi(\beta,\beta')$ with $\beta$ of level
+at most $n-1$. For $S\subseteq E_n$ let $\mathcal C_0(S)$ be the vertex set of the component of $o$ in the graph $(V,S)$, let
+$k_n(S)$ be the number of leaves $z(\beta,\beta')\in \mathcal C_0(S)$ with $\beta\in\mathcal B_n$ and $\beta'\in\mathcal
+B_{n+1}$, and put $\kappa_n(S)=k_n(S)/\ell_n$.
+
+\begin{lemma}\label{lem:res3}
+$R_L=R(o\leftrightarrow \partial;H'_L)$ is nondecreasing in $L$, and its limit $R'$ satisfies $512\le R'\le4720/9$.
+\end{lemma}
+
+\begin{proof}
+Monotonicity was noted in Section~\ref{sec:general}. Lower bound: identify all vertices of each $T_\beta$ with $\beta$
+of level at most $L-1$. By the series law each connector from level $j$ becomes an edge of resistance
+$\ell_j=\lambda/c_j$, so the result is the network $H_L$ of Section~\ref{sec:weighted} with all resistances multiplied
+by $\lambda$. By Rayleigh monotonicity and Lemma~\ref{lem:resH}, $R_L\ge\lambda(2-2^{1-L})$, which tends to $512$.
+
+Upper bound: we build a unit flow $\theta$ on $H'$ from $o$. On each connector between levels $j$ and $j+1$ let $\theta$
+carry $1/(N_jN_{j+1})$ towards level $j+1$. Then each block of level $j\ge1$ receives $1/N_j$ in total at its leaves
+from level $j-1$ and sends $1/N_j$ in total from its leaves to level $j+1$, and $\beta_o$ sends $1$ in total from its
+leaves. Inside $T_\beta$, write the required net inflows at the leaves (and at $o$ for $\beta_o$) as a sum of unit
+flows along tree paths from sources to sinks, with total weight $1/N_j$, for instance by pairing each source with each
+sink in proportion to their amounts. The sum is a flow on $T_\beta$ with these net inflows. On each edge $|\theta|$ is
+at most the total weight $1/N_j$, and $\sum_e|\theta(e)|$ over the edges of $T_\beta$ is at most the total weight times
+the maximal path length, $\Delta_j/N_j$. So the energy in $T_\beta$ is at most $\max_e|\theta(e)|\sum_e|\theta(e)|\le
+\Delta_j/N_j^2$, and at most $\Delta_j/N_j$ for all blocks of level $j$. The energy on the connectors between levels $j$ and $j+1$
+is $N_jN_{j+1}\ell_j/(N_jN_{j+1})^2=\lambda2^{-j}$. The total energy is
+\[
+\sum_{j\ge0}\lambda2^{-j}+\sum_{j\ge0}\frac{4j+8}{4^j}=512+\frac{112}9=\frac{4720}9 .
+\]
+The restriction of $\theta$ to the edges of $H'_L$ is a unit flow from $o$ to the sink, because every vertex of $V_L$
+keeps all its edges. By Thomson's principle $R_L\le4720/9$.
+\end{proof}
+
+\subsection*{Exits from a block}
+For a block $\beta$ of level $j$, let $\mathcal S(\beta)$ be the subgraph formed by $T_\beta$ and the connectors
+$\chi(\beta,\beta')$ or $\chi(\beta',\beta)$ at its leaves, and let $\Phi(\beta)=\{z(\beta',\beta):\beta'\text{ a neighbour of
+}\beta\}$ be the set of far ends of these connectors. Let $c(\beta,\beta')$ be the reciprocal of the length of the
+connector between $\beta$ and $\beta'$, and $\bar c_j=\sum_{\beta'}c(\beta,\beta')$. Then $\bar c_0=N_1/\ell_0=1/\lambda$ and,
+for $j\ge1$, $\bar c_j=N_{j-1}/\ell_{j-1}+N_{j+1}/\ell_j=\frac32\cdot2^{-j}/\lambda$. Put $\epsilon_j=\Delta_j\bar c_j$. So
+$\epsilon_0=1/32$ and $\epsilon_j=(4j+8)\frac32 2^{-j}/256$ for $j\ge1$, and
+\begin{equation}\label{eq:eps}
+\epsilon_*:=\max_{j\ge0}\epsilon_j=\epsilon_1=\frac9{256},\qquad \sum_{j\ge1}\epsilon_j=\frac3{2\cdot256}\sum_{j\ge1}
+(4j+8)2^{-j}=\frac3{32}.
+\end{equation}
+The \emph{nominal exit law} from $\beta$ gives probability $c(\beta,\beta')/\bar c_j$ to the neighbour $\beta'$. For $j\ge1$
+it chooses a block of level $j+1$ with total probability $2/3$ and a block of level $j-1$ with probability $1/3$,
+uniformly within the level: the probability of each $\beta'\in\mathcal B_{j+1}$ is $\frac23/N_{j+1}$ and of each
+$\beta'\in\mathcal B_{j-1}$ it is $\frac13/N_{j-1}$. For $j=0$ it is uniform on $\mathcal B_1$.
+
+\begin{lemma}\label{lem:exit}
+Let $\beta$ be a block of level $j$, $v$ a vertex of $T_\beta$, $X$ the simple random walk on $H'$ from $v$, and
+$\sigma$ the first time at which $X$ is at a vertex of a block other than $\beta$. Then $\sigma<\infty$ almost surely,
+$X_\sigma\in\Phi(\beta)$, and for every neighbour $\beta'$ of $\beta$,
+\[
+(1-\epsilon_j)\frac{c(\beta,\beta')}{\bar c_j}\le\Pp_v\bigl(X_\sigma=z(\beta',\beta)\bigr)\le(1+\epsilon_j)\frac{c(\beta,
+\beta')}{\bar c_j}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $U_\beta$ be the vertex set of $\mathcal S(\beta)$ without $\Phi(\beta)$. Every vertex of $U_\beta$ has all its edges in
+$\mathcal S(\beta)$, and the vertices outside $U_\beta$ adjacent to $U_\beta$ are those of $\Phi(\beta)$. So $\sigma$ is the hitting
+time of $\Phi(\beta)$, and it is finite almost surely because $U_\beta$ is finite. For $x\in U_\beta$ let $\psi(x)$ be the
+expected number of visits to $x$ before $\sigma$ and $\varphi(x)=\psi(x)/\deg(x)$; put $\varphi=0$ on $\Phi(\beta)$.
+Decomposing according to the previous step, $\psi(x)=\mathbf 1[x=v]+\sum_{y\sim x,\,y\in U_\beta}\psi(y)/\deg(y)$, the
+sum over the edges at $x$. Hence
+\begin{equation}\label{eq:kirch}
+\sum_{y\sim x}\bigl(\varphi(x)-\varphi(y)\bigr)=\mathbf 1[x=v]\qquad(x\in U_\beta),
+\end{equation}
+so $\varphi\ge0$ is the potential of a unit current from $v$ to $\Phi(\beta)$. Let $\bar z=z(\beta',\beta)\in\Phi(\beta)$,
+let $z=z(\beta,\beta')$, and let $z=u_0,u_1,\dots,u_\ell=\bar z$ be the connector, with $\ell=1/c(\beta,\beta')$. The only
+neighbour of $\bar z$ in $U_\beta$ is $u_{\ell-1}$, so $\Pp_v(X_\sigma=\bar z)=\psi(u_{\ell-1})/2=\varphi(u_{\ell-1})$. The interior
+vertices $u_i$ differ from $v$, so by~\eqref{eq:kirch} $\varphi$ is linear along the connector, and
+$\varphi(u_{\ell-1})=\varphi(z)/\ell=c(\beta,\beta')\varphi(z)$. In particular $\sum_{z}c_z\varphi(z)=1$, where the sum
+is over the leaves $z$ of $T_\beta$ and $c_z$ is the reciprocal length of the connector at $z$.
+
+Let $\{x,y\}$ be an edge of $T_\beta$. Removing it splits $T_\beta$ into subtrees $\Theta\ni x$ and $\Theta'\ni y$. Sum
+\eqref{eq:kirch} over $\Theta$ together with the interior vertices of the connectors at the leaves of $\Theta$. The terms of edges
+inside this set cancel, and the remaining edges are $\{x,y\}$ and the last edges of those connectors. So
+\[
+\varphi(x)-\varphi(y)=\mathbf 1[v\in \Theta]-\sum_{z\in \Theta}c_z\varphi(z),
+\]
+the sum over the leaves of $T_\beta$ in $\Theta$. Both terms on the right lie in $[0,1]$, so $|\varphi(x)-\varphi(y)|\le1$.
+Hence $|\varphi(z)-\varphi(z')|\le \Delta_j$ for any two leaves. Since $\sum_zc_z\varphi(z)=1$ and $\sum_zc_z=\bar c_j$, some
+leaves have $\varphi\le1/\bar c_j$ and some have $\varphi\ge1/\bar c_j$. So $|\varphi(z)-1/\bar c_j|\le \Delta_j$ for every leaf, and
+$c_z\varphi(z)$ lies between $(c_z/\bar c_j)(1-\Delta_j\bar c_j)$ and $(c_z/\bar c_j)(1+\Delta_j\bar c_j)$.
+\end{proof}
+
+When a walk first reaches a block $\beta'$ coming from $\beta$, it does so at $z(\beta',\beta)$, a vertex of
+$T_{\beta'}$. This is the mechanism behind the next lemma.
+
+\begin{lemma}\label{lem:liou3}
+Every bounded harmonic function on $H'$ is constant. Hence $\mathrm{FSF}_{H'}=\mathrm{WSF}_{H'}$.
+\end{lemma}
+
+\begin{proof}
+For $k\ge1$ let $\Sigma_k=\{z(\beta,\beta'):\beta\in\mathcal B_k,\ \beta'\in\mathcal B_{k-1}\}$, and let $W_k$ consist
+of the vertices of blocks of level less than $k$ and the interior vertices of connectors $\chi(\beta,\beta')$ with $\beta$
+of level at most $k-1$. The set $W_k$ is finite, and the vertices outside $W_k$ adjacent to $W_k$ are exactly those of
+$\Sigma_k$. Let $\tau_{\Sigma_k}$ be the hitting time of $\Sigma_k$. For $x\in W_k\cup\Sigma_k$, $\tau_{\Sigma_k}<\infty$ almost surely, since
+the walk leaves the finite set $W_k$. Let $\mu^k_x$ be the law of $X_{\tau_{\Sigma_k}}$ under $\Pp_x$.
+
+Let $k\ge1$, $s\in\Sigma_k$ and $u=z(\beta'',\beta')\in\Sigma_{k+2}$, with $\beta'\in\mathcal B_{k+1}$ and $\beta''\in
+\mathcal B_{k+2}$. Consider the event that the first block other than that of $s$ reached by the walk from $s$ is
+$\beta'$, and the first block other than $\beta'$ reached after that is $\beta''$. On this event the walk first enters
+$\Sigma_{k+2}$ at $u$, because before reaching $\beta''$ it stays in $\mathcal S(\beta)\cup\mathcal S(\beta')$ without
+the far ends of the connectors to level $k+2$, and it reaches $\beta''$ at $z(\beta'',\beta')=u$. By
+Lemma~\ref{lem:exit} at the two arrival times and the strong Markov property, this event has probability at least
+\[
+(1-\epsilon_k)\frac{2/3}{N_{k+1}}\cdot(1-\epsilon_{k+1})\frac{2/3}{N_{k+2}}\ge\frac{\xi_*}{|\Sigma_{k+2}|},\qquad
+\xi_*=\Bigl(\frac23\Bigr)^2(1-\epsilon_*)^2>0,
+\]
+since $|\Sigma_{k+2}|=N_{k+2}N_{k+1}$. So $\mu^{k+2}_s\ge \xi_*\,\mathrm{Unif}(\Sigma_{k+2})$ for every $s\in\Sigma_k$.
+
+Let $f$ be harmonic with $|f|\le M$. Then $f(X_{t\wedge \tau_{\Sigma_k}})$ is a bounded martingale, so $f(x)=\sum_u\mu^k_x(u)f(u)$
+for $x\in W_k\cup\Sigma_k$. Let $\mathrm{osc}_k=\max_{\Sigma_k}f-\min_{\Sigma_k}f$. For $s,s'\in\Sigma_k$ write
+$\mu^{k+2}_s-\mu^{k+2}_{s'}=(\mu^{k+2}_s-\xi_*\mathrm{Unif})-(\mu^{k+2}_{s'}-\xi_*\mathrm{Unif})$, a difference of two
+nonnegative measures of mass $1-\xi_*$. Hence $|f(s)-f(s')|\le(1-\xi_*)\,\mathrm{osc}_{k+2}$, so $\mathrm{osc}_k\le
+(1-\xi_*)^i\mathrm{osc}_{k+2i}\le(1-\xi_*)^i2M$ for every $i\ge1$, and $\mathrm{osc}_k=0$. Given $x,y\in V(H')$, choose $k$ with
+$x,y\in W_k$. Then $f(x)=\sum_u\mu^k_x(u)f(u)$ and $f(y)=\sum_u\mu^k_y(u)f(u)$ are equal, since $f$ is constant on
+$\Sigma_k$. The last assertion follows from Lemma~\ref{lem:liouville}.
+\end{proof}
+
+\subsection*{Visits to blocks}
+Let $X$ be the simple random walk on $H'$ started at a vertex of a block. Let $\alpha_0=0$ and let $\beta_0$ be the block
+of $X_0$. Recursively, let $\alpha_{i+1}$ be the first time after $\alpha_i$ at which $X$ is at a vertex of a block other
+than $\beta_i$, and let $\beta_{i+1}$ be that block. By Lemma~\ref{lem:exit} all $\alpha_i$ are finite almost surely,
+and the blocks whose vertices $X$ visits are exactly $\beta_0,\beta_1,\dots$. Let $J_i$ be the level of $\beta_i$; then
+$|J_{i+1}-J_i|=1$. Let $\mathcal F_{\alpha_i}$ be the $\sigma$-algebra of the walk up to time $\alpha_i$. By
+Lemma~\ref{lem:exit} and the strong Markov property at $\alpha_i$, with $X_{\alpha_i}\in T_{\beta_i}$:
+\begin{enumerate}
+\item[(V1)] if $J_i=j\ge1$, then $\Pp(J_{i+1}=j+1\mid\mathcal F_{\alpha_i})\ge p_j:=\frac23(1-\epsilon_j)$, and if
+$J_i=0$ then $J_{i+1}=1$;
+\item[(V2)] for every block $\beta$ of level $j$, $\Pp(\beta_{i+1}=\beta\mid\mathcal F_{\alpha_i})\le(1+\epsilon_*)/N_j$.
+\end{enumerate}
+For (V2) note that the nominal probability of $\beta$ is $\frac23/N_j$ or $1/N_1$ from level $j-1$, and $\frac13/N_j$
+from level $j+1$. By~\eqref{eq:eps}, $p_j\ge p_*:=\frac23\cdot\frac{247}{256}=\frac{247}{384}$ for all $j\ge1$.
+
+\begin{lemma}\label{lem:visits}
+Let $X$ start at a vertex of a block of level $n$. For every $k\ge0$, $\mathbb E\,\#\{i:J_i=k\}\le\frac{256}{55}\min(1,
+2^{k-n})$. For every block $\beta$ of level $j$,
+\[
+\Pp(X\text{ visits a vertex of }T_\beta)\le\mathbf 1[\beta=\beta_0]+\frac{15\min(1,2^{j-n})}{N_j}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Hitting lower levels.} For $s\ge1$ let $\varrho_s=(1-p_s)/p_s=\frac12(1+2\epsilon_s)/(1-\epsilon_s)$, let
+$w_0=1$ and $w_r=\prod_{s=1}^r\varrho_s$, and $\Psi(k)=\sum_{r\ge k}w_r$. Then $2^{-r}\le w_r\le \varpi 2^{-r}$ with
+\[
+\varpi =\prod_{s\ge1}\frac{1+2\epsilon_s}{1-\epsilon_s}\le\exp\Bigl(\sum_{s\ge1}\Bigl(2\epsilon_s+\frac{\epsilon_s}{1-
+\epsilon_*}\Bigr)\Bigr)=\exp\Bigl(\frac3{32}\Bigl(2+\frac{256}{247}\Bigr)\Bigr)<\frac43,
+\]
+using $\log(1+x)\le x$, $-\log(1-x)\le x/(1-x)$ and~\eqref{eq:eps}; the exponent is less than $0.285<\log\frac43$. So
+$\Psi(k)\ge2^{1-k}$ and $\Psi(k)\le \varpi 2^{1-k}$. Let $k<n$ and let $\vartheta$ be the first $i$ with $J_i=k$. If $J_i=l\ge
+k+1\ge1$ and $p=\Pp(J_{i+1}=l+1\mid\mathcal F_{\alpha_i})\ge p_l$, then, since $\Psi(l+1)=\Psi(l)-w_l$ and
+$\Psi(l-1)=\Psi(l)+w_{l-1}$,
+\[
+\mathbb E[\Psi(J_{i+1})\mid\mathcal F_{\alpha_i}]-\Psi(l)=w_{l-1}\bigl(1-p(1+\varrho_l)\bigr)\le w_{l-1}\bigl(1-p_l(1+
+\varrho_l)\bigr)=0 .
+\]
+So $\Psi(J_{i\wedge\vartheta})$ is a nonnegative supermartingale, and $\Psi(k)\Pp(\vartheta\le i)\le\mathbb
+E[\Psi(J_{i\wedge\vartheta})]\le \Psi(n)$. Letting $i\to\infty$, $\Pp(\vartheta<\infty)\le \Psi(n)/\Psi(k)\le \varpi 2^{k-n}$.
+
+\emph{Returns.} Let $\varrho_*=(1-p_*)/p_*=137/247$. Suppose $J_i=k$. If $J_{i+1}=k+1$, the process
+$\varrho_*^{J}$ after time $i+1$ and before the next visit to $k$ is a supermartingale: at a level $l\ge k+1$ the
+conditional expectation of $\varrho_*^{J_{i'+1}}/\varrho_*^{l}$ is $p\varrho_*+(1-p)/\varrho_*\le p_*\varrho_*+
+(1-p_*)/\varrho_*=1$, as $p\ge p_*$ and $\varrho_*<1/\varrho_*$. As above, the conditional probability of returning to
+$k$ is at most $\varrho_*^{k+1}/\varrho_*^k=\varrho_*$. With (V1), the conditional probability, given $\mathcal
+F_{\alpha_i}$, of never returning to level $k$ is at least $p_*(1-\varrho_*)=2p_*-1=55/192$ (at least $1-\varrho_*$ if
+$k=0$). So the number of $i$ with $J_i=k$ is at most a geometric number of trials with success probability $55/192$, on
+the event that $k$ is visited at all, and
+\[
+\mathbb E\,\#\{i:J_i=k\}\le\frac{192}{55}\min\bigl(1,\varpi 2^{k-n}\bigr)\le\frac{192}{55}\cdot\frac43\min(1,2^{k-n})=
+\frac{256}{55}\min(1,2^{k-n}).
+\]
+
+\emph{Blocks.} The walk visits $T_\beta$ if and only if $\beta=\beta_i$ for some $i$. For $i\ge1$ this needs
+$J_{i-1}\in\{j-1,j+1\}$. By (V2),
+\begin{align*}
+\Pp(\exists i\ge1:\beta_i=\beta)&\le\frac{1+\epsilon_*}{N_j}\Bigl(\mathbb E\,\#\{i:J_i=j-1\}+\mathbb
+E\,\#\{i:J_i=j+1\}\Bigr)\\
+&\le\frac{265}{256}\cdot\frac{256}{55}\cdot\frac{3\min(1,2^{j-n})}{N_j},
+\end{align*}
+using $\min(1,2^{j-1-n})\le\min(1,2^{j-n})$ and $\min(1,2^{j+1-n})\le2\min(1,2^{j-n})$. Finally $795/55<15$.
+\end{proof}
+
+\begin{lemma}\label{lem:kappa3}
+For $n\ge1$ and $L\ge n+1$, $\mathbb E_{\mu_L}[k_n]\le5N_{n+1}+560N_nN_{n+1}2^{-n}$, and $\mathbb E_{\mu_L}[\kappa_n]
+\le565/256$.
+\end{lemma}
+
+\begin{proof}
+Let $z=z(\beta,\beta')$ with $\beta\in\mathcal B_n$, $\beta'\in\mathcal B_{n+1}$. If $z\in \mathcal C_0(\mathfrak F\cap E_n)$,
+the path from $o$ to $z$ in the spanning tree of $H'_L$ uses only edges of $E_n$, so it does not visit the sink. By
+Lemma~\ref{lem:wilson}, the probability of this is at most the probability that the walk $Y$ from $z$ visits a vertex
+$u\ne$ sink of the loop erasure $\mathrm{LE}(X)$ of the walk $X$ from $o$, both walks on $H'_L$ and stopped at the sink.
+On this event $X$ and $Y$ visit a common block before the sink. Indeed, let $u$ be the first such vertex visited by
+$Y$. If $u$ is a vertex of a block, both walks visit that block. Otherwise $u$ is an interior vertex of a connector.
+In $H'_L$ interior vertices of connectors have degree $2$, and $\mathrm{LE}(X)$ is a simple path from $o$ to the sink,
+neither of which is such an interior vertex; so $\mathrm{LE}(X)$ contains the whole connector, and $X$ visits the
+blocks at both of its ends (one end may be the sink). The walk $Y$ starts at a vertex of a block, so it enters the
+interior of the connector from one of its ends before reaching $u$; that end is not the sink, since $Y$ is stopped
+there. So $Y$ visits a block at an end of the connector, which $X$ visits too.
+
+Before hitting the sink, the walk on $H'_L$ is the walk on $H'$ before leaving $V_L$. Hence, by independence,
+\[
+\Pp(z\in \mathcal C_0)\le\sum_{\beta''}\Pp_o(X\text{ visits }T_{\beta''})\,\Pp_z(Y\text{ visits }T_{\beta''}),
+\]
+with walks on $H'$, the sum over all blocks. By Lemma~\ref{lem:visits} with $n=0$, $\Pp_o(X\text{ visits
+}T_{\beta''})\le16/N_j$ for $\beta''$ of level $j$, and with level $n$ for $Y$,
+\[
+\Pp(z\in \mathcal C_0)\le\Pp_o(X\text{ visits }T_\beta)+\sum_{j\ge0}N_j\cdot\frac{16}{N_j}\cdot\frac{15\min(1,2^{j-n})}{N_j}
+\le\Pp_o(X\text{ visits }T_\beta)+560\cdot2^{-n},
+\]
+since $\sum_{j\ge0}\min(1,2^{j-n})4^{-j}\le2^{-n}\sum_{j\ge0}2^{-j}+\sum_{j>n}4^{-j}\le\frac73 2^{-n}$. Each block of level
+$n$ has $N_{n+1}$ leaves $z(\beta,\beta')$ with $\beta'\in\mathcal B_{n+1}$, and $\sum_{\beta\in\mathcal B_n}\Pp_o(X
+\text{ visits }T_\beta)\le\mathbb E_o\#\{i:J_i=n\}\le256/55<5$. Summing over the $N_nN_{n+1}$ leaves gives the bound on
+$\mathbb E_{\mu_L}[k_n]$. Finally $N_{n+1}/\ell_n=2^{-n}/\lambda$ and $N_nN_{n+1}2^{-n}/\ell_n=1/\lambda$, so
+$\mathbb E_{\mu_L}[\kappa_n]\le(5+560)/256$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:degree3}]
+Apply Section~\ref{sec:general} to $\Gamma=H'$ with the exhaustion, $E_n$ and $\kappa_n$ above. (A1) holds with
+$R=R'\in[512,4720/9]$ by Lemma~\ref{lem:res3}. (A3) holds with $K=565/256$ by Lemma~\ref{lem:kappa3}. For (A2) let
+$L\ge L_n=n+2$, let $S\subseteq E_n$ be acyclic with $Q=Q_{L,S}$ connected, and let $\mathcal C_0=\mathcal C_0(S)$. The edges of $H'_L$
+outside $E_n$ that meet a vertex covered by $E_n$ are the first edges of the connectors $\chi(\beta,\beta')$ with
+$\beta\in\mathcal B_n$, $\beta'\in\mathcal B_{n+1}$. So the edges of $Q$ at $\hat o$ are the first edges of the $k_n(S)$
+connectors that start at leaves in $\mathcal C_0$. Each such connector has $\ell_n$ edges, its interior vertices are not
+identified with anything, and it ends at a leaf of a block of level $n+1\le L-1$, which is not the sink. Define
+$f(\hat o)=1$, let $f$ decrease linearly from $1$ to $0$ along each of these connectors, and let $f=0$ at all other
+vertices of $Q$. Then $f(\partial)=0$, and only the edges of these connectors contribute to the energy, each
+$(1/\ell_n)^2$. So $\mathcal D(f)=k_n(S)/\ell_n$, and the Dirichlet principle gives $C(\hat o\leftrightarrow\partial;Q)\le
+\kappa_n(S)$. By Proposition~\ref{prop:half}, $\mu\ll\nu$ for the separated limit $\nu$ of $H'$. By
+Lemma~\ref{lem:liou3}, $\mathrm{FSF}_{H'}=\mathrm{WSF}_{H'}=\mu$. Proposition~\ref{prop:join} applied to $G'=
+(H')^{\bowtie}$ gives the theorem.
+\end{proof}
+
+\section{A one-ended graph}\label{sec:oneend}
+
+\subsection*{Finite observations on one-ended networks}
+
+\begin{lemma}\label{lem:support}
+Let $\Gamma$ be an infinite one-ended network, $S$ and $D$ disjoint finite sets of edges, and let $\mathbf P$ be
+$\mathrm{FSF}_\Gamma$ or $\mathrm{WSF}_\Gamma$. Then $\mathbf P(S\subseteq\mathfrak F,\ D\cap\mathfrak F=\emptyset)>0$ if and
+only if $S$ contains no cycle and $\Gamma\setminus D$ is connected.
+\end{lemma}
+
+\begin{proof}
+Let $(V_L)$ be an exhaustion and $\Gamma^\circ_L$ either $\Gamma[V_L]$ or $\Gamma^{\mathrm W}_L$. Consider $L$ so large that
+every edge of $S\cup D$ has both endpoints in $V_L$.
+
+\emph{Necessity.} If $S$ contains a cycle, no spanning tree of $\Gamma^\circ_L$ contains $S$. Suppose $\Gamma\setminus D$ is
+disconnected; then $D\ne\emptyset$. Let $\mathcal K$ be the set of endpoints of edges of $D$. Every connected component of the
+graph $\Gamma\setminus \mathcal K$ contains a neighbour of $\mathcal K$, since $\Gamma$ is connected; as $\mathcal K$ has finitely many
+neighbours, $\Gamma\setminus \mathcal K$ has finitely many components. A path that avoids $\mathcal K$ uses no edge of $D$, so each
+component of $\Gamma\setminus \mathcal K$ lies in one component of $\Gamma\setminus D$. If $\Gamma\setminus D$ had two infinite
+components, each would contain an infinite component of $\Gamma\setminus \mathcal K$, contradicting one-endedness. So
+$\Gamma\setminus D$ has a finite component $\mathcal C$. The edges of $\Gamma$ with exactly one endpoint in $\mathcal C$ form a nonempty
+set contained in $D$. Once $\mathcal C\subseteq V_L$, these are the only edges of $\Gamma^\circ_L$ leaving $\mathcal C$, and $\Gamma^\circ_L$ has
+vertices outside $\mathcal C$; so every spanning tree of $\Gamma^\circ_L$ contains an edge of $D$. In both cases the probability is
+$0$ for all large $L$, hence $0$ in the limit.
+
+\emph{Sufficiency.} Let $D=\{e_1,\dots,e_{|D|}\}$ and $S=\{e'_1,\dots,e'_{|S|}\}$. For each $e_i$ choose a path $\Upsilon_i$ in
+$\Gamma\setminus D$ between its endpoints, and let $r_i$ be its resistance. Let $\Pi$ be the sum of $\pi(x)$ over the
+endpoints $x$ of edges of $S$. Take $L$ so large that all $\Upsilon_i$ lie in $\Gamma^\circ_L$. Then $\Gamma^\circ_L\setminus D$ is
+connected, since in a path of $\Gamma^\circ_L$ every edge of $D$ can be replaced by a detour $\Upsilon_i$. Let $\Gamma^\circ_{L,i}=
+\Gamma^\circ_L\setminus\{e_1,\dots,e_{i-1}\}$. Given that $e_1,\dots,e_{i-1}$ are absent, the tree is
+$\mathrm{UST}_{\Gamma^\circ_{L,i}}$. By Lemma~\ref{lem:kirchhoff} and the parallel law, the conditional probability that $e_i$
+is absent is $1-c(e_i)/(c(e_i)+C')=C'/(c(e_i)+C')$, where $C'$ is the effective conductance between the endpoints of
+$e_i$ in $\Gamma^\circ_{L,i}\setminus\{e_i\}$. This network contains $\Upsilon_i$, so $C'\ge1/r_i$ by Rayleigh monotonicity, and the
+probability is at least $1/(1+c(e_i)r_i)$. Given that all of $D$ is absent, the tree is $\mathrm{UST}_{\Gamma^\circ_L
+\setminus D}$. Now contract $e'_1,\dots,e'_{|S|}$ in turn. Given that $e'_1,\dots,e'_{i-1}$ are present, the tree consists of
+these edges and a uniform spanning tree of $\Gamma^\dagger=(\Gamma^\circ_L\setminus D)/\{e'_1,\dots,e'_{i-1}\}$. As $S$ is acyclic, the
+endpoints of $e'_i$ are distinct in $\Gamma^\dagger$. The conductance at the image $\hat x$ of an endpoint of $e'_i$ is at most
+$\Pi$, since $\hat x$ is a class of endpoints of edges of $S$. By the Dirichlet principle with the indicator of $\hat x$,
+the effective resistance between the endpoints of $e'_i$ is at least $1/\Pi$, so by Lemma~\ref{lem:kirchhoff} $e'_i$ is
+present with conditional probability at least $c(e'_i)/\Pi$. Hence
+\[
+\mathrm{UST}_{\Gamma^\circ_L}(S\subseteq t,\ D\cap t=\emptyset)\ge\prod_{i=1}^{|D|}\frac1{1+c(e_i)r_i}\prod_{i=1}^{|S|}
+\frac{c(e'_i)}\Pi>0
+\]
+for all large $L$, and the same bound holds in the limit.
+\end{proof}
+
+\subsection*{Construction}
+Start from $G'=(H')^{\bowtie}$ of Section~\ref{sec:degree3}, with copies $H'^{(1)}$, $H'^{(2)}$ of $H'$. For each
+$j\ge1$ fix $\bar\beta_j\in\mathcal B_j$ and $\bar\bar\beta'_j\in\mathcal B_{j+1}$. Let $x_j$ be the interior vertex of the
+connector $\chi(\bar\beta_j,\bar\beta'_j)$ of $H'^{(1)}$ adjacent to $z(\bar\beta_j,\bar\beta'_j)$, and let $y_j$ be the corresponding
+vertex of $H'^{(2)}$. Let $\Upsilon_j$ be a path in $G'$ from $x_j$ to $y_j$ that goes from $x_j$ to $z(\bar\beta_j,\bar\beta'_j)$, then
+to $o_1$ through blocks of level at most $j$ and connectors between them, then through $b$, and then back up to $y_j$
+along the copy of the same route in $H'^{(2)}$. Let $r_j$ be the number of edges of $\Upsilon_j$ and put
+\[
+q_j=2^{j+4}(1+r_j),\qquad a_j=\frac1{q_j},\qquad a_jr_j<2^{-j-4},\qquad \sum_{j\ge1}a_jr_j<\frac1{16}.
+\]
+Let $G''$ be $G'$ together with, for each $j\ge1$, a path $\gamma_j$ of $q_j$ edges between $x_j$ and $y_j$ whose
+interior vertices belong to no other edge, all with unit conductances. Let $\widetilde G$ be $G'$ together with,
+for each $j\ge1$, one edge $s_j$ between $x_j$ and $y_j$ of conductance $a_j$. So $G''$ is obtained from
+$\widetilde G$ by subdividing every $s_j$, as in Section~\ref{sec:subdivide}.
+
+\begin{lemma}\label{lem:oneend}
+$G''$ is a one-ended simple graph of maximum degree three.
+\end{lemma}
+
+\begin{proof}
+The vertices $x_j,y_j$ ($j\ge1$) are distinct interior vertices of connectors and have degree $2$ in $G'$, so they have
+degree $3$ in $G''$; interior vertices of the $\gamma_j$ have degree $2$; and $q_j\ge32$. With
+Section~\ref{sec:degree3}, $G''$ is simple of maximum degree three. It is infinite, connected and locally finite.
+Let $\mathcal K$ be a finite set of vertices. Choose $j_0\ge1$ such that no vertex of $\mathcal K$ lies in a block of level at least $j_0$,
+in the interior of a connector from a block of level at least $j_0$, or on $\gamma_j$ for some $j\ge j_0$. Let $\mathcal U$ be
+the set of vertices, in both copies of $H'$, of the blocks of level at least $j_0$ and of the interiors of the connectors
+between them, together with all vertices of the paths $\gamma_j$, $j\ge j_0$. Then $\mathcal U\cap \mathcal K=\emptyset$. In each copy
+the blocks of level at least $j_0$ and the connectors between them form a connected graph, since consecutive levels are
+joined by connectors between all pairs of blocks. The path $\gamma_{j_0}$ joins $x_{j_0}$ and $y_{j_0}$, which lie in the two copies,
+and each $\gamma_j$ with $j>j_0$ is attached to both. So $\mathcal U$ induces a connected infinite subgraph of
+$G''\setminus \mathcal K$. Its complement in the vertex set of $G''$ is finite: it consists of the blocks of level less
+than $j_0$, the interiors of the connectors from them, and the interiors of $\gamma_1,\dots,\gamma_{j_0-1}$. So $G''\setminus
+\mathcal K$ has exactly one infinite component.
+\end{proof}
+
+Use the exhaustion $\widetilde V_L=V^{(1)}_L\cup V^{(2)}_L$ of $\widetilde G$ and of $G'$, where $V^{(i)}_L$ is
+the copy in $H'^{(i)}$ of the set $V_L$ of Section~\ref{sec:degree3}. For $j\le L-1$ both endpoints of $s_j$ and the
+whole path $\Upsilon_j$ lie in $\widetilde V_L$, and for $j\ge L$ no endpoint of $s_j$ does. Write configurations on
+$\widetilde G$ as pairs $(\omega_s,\omega_0)$, where $\omega_s\in\{0,1\}^{\{s_1,s_2,\dots\}}$ and $\omega_0$ is a
+configuration on the edges of $G'$, and let $\mathbf 0$ be the point mass at $\omega_s\equiv0$. Let
+\[
+\mathcal A=\{s_j\notin\mathfrak F\text{ for all }j\ge1\}.
+\]
+
+\begin{lemma}\label{lem:noshort}
+Let $(\tilde\mu,\mu^0)$ be $(\mathrm{FSF}_{\widetilde G},\mathrm{FSF}_{G'})$ or $(\mathrm{WSF}_{\widetilde G},\mathrm{WSF}_{G'})$. Then $\tilde\mu(\mathcal A)\ge15/16$ and
+\[
+\tilde\mu(\,\cdot\cap \mathcal A)=\tilde\mu(\mathcal A)\,\bigl(\mathbf 0\otimes\mu^0\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\widetilde G_L$ be $\widetilde G[\widetilde V_L]$ or $\widetilde G^{\mathrm W}_L$, and
+$G'_L$ the corresponding network for $G'$; then $G'_L$ is $\widetilde G_L$ without the edges $s_j$, $j\le L-1$,
+and it is connected. Write $\mathbb U_L=\mathrm{UST}_{\widetilde G_L}$. For $j\le L-1$, the path $\Upsilon_j$ of unit edges
+lies in $\widetilde G_L$, so by Lemma~\ref{lem:kirchhoff} and Rayleigh monotonicity $\mathbb U_L(s_j\in t)=a_j
+R(x_j\leftrightarrow y_j;\widetilde G_L)\le a_jr_j$. Let $\mathcal A_L=\{s_j\notin t\text{ for }j\le L-1\}$. The spanning
+trees of $\widetilde G_L$ in $\mathcal A_L$ are the spanning trees of $G'_L$, with the same weights, so
+$\mathbb U_L(A\cap \mathcal A_L)=\mathbb U_L(\mathcal A_L)\,\mathrm{UST}_{G'_L}(A)$ for every event $A$ depending only on edges of $G'$. Let
+$\mathcal A^{(k)}=\{s_1,\dots,s_k\notin\mathfrak F\}$ and $\varsigma_k=\sum_{j>k}a_jr_j$. For $L>k$,
+$0\le\mathbb U_L(A\cap \mathcal A^{(k)})-\mathbb U_L(A\cap \mathcal A_L)\le\varsigma_k$.
+
+Let $A$ be a cylinder event depending on edges of $G'$. As $L\to\infty$, $\mathbb U_L(A\cap \mathcal A^{(k)})\to\tilde\mu
+(A\cap \mathcal A^{(k)})$ and $\mathrm{UST}_{G'_L}(A)\to\mu^0(A)$. Taking $A$ to be the whole space, $\limsup_L\mathbb U_L(\mathcal A_L)\le
+\tilde\mu(\mathcal A^{(k)})\le\liminf_L\mathbb U_L(\mathcal A_L)+\varsigma_k$ for every $k$. As $k\to\infty$, $\tilde\mu(\mathcal A^{(k)})
+\downarrow\tilde\mu(\mathcal A)$ and $\varsigma_k\to0$, so $\mathbb U_L(\mathcal A_L)\to\tilde\mu(\mathcal A)$.
+Hence $\mathbb U_L(A\cap \mathcal A_L)\to\tilde\mu(\mathcal A)\mu^0(A)$, and $\tilde\mu(A\cap \mathcal A^{(k)})$ lies between
+this limit and the limit plus $\varsigma_k$. Letting $k\to\infty$ gives $\tilde\mu(A\cap \mathcal A)=\tilde\mu
+(\mathcal A)\mu^0(A)$. Both sides are finite measures in $A$ on the $\sigma$-algebra of the edges of $G'$ that agree
+on cylinder events, so they agree on that $\sigma$-algebra. On $\mathcal A$ we have $\omega_s\equiv0$, which gives
+the displayed identity. Finally $\mathbb U_L(\mathcal A^{(k)})\ge1-\sum_{j\le k}a_jr_j>15/16$ for $L>k$, so $\tilde\mu(\mathcal A^{(k)})\ge
+15/16$ for every $k$, and $\tilde\mu(\mathcal A)\ge15/16$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:oneend}]
+Let $G''$ be as above; it is one-ended, simple and of maximum degree three by Lemma~\ref{lem:oneend}. By
+Lemma~\ref{lem:subdivide} with $E_*=\{s_j:j\ge1\}$, $\mathrm{FSF}_{G''}=\Xi\,\mathrm{FSF}_{\widetilde G}$ and
+$\mathrm{WSF}_{G''}=\Xi\,\mathrm{WSF}_{\widetilde G}$. Let $\widehat{\mathcal A}$ be the event that every path $\gamma_j$ has
+an absent edge. Then $\Xi(\omega,\widehat{\mathcal A})=\mathbf 1[\omega\in \mathcal A]$, so for every event $A$,
+\begin{align*}
+\mathrm{FSF}_{G''}(A\cap\widehat{\mathcal A})&=\mathrm{FSF}_{\widetilde G}(\mathcal A)\;\Xi\bigl(\mathbf
+0\otimes\mathrm{FSF}_{G'}\bigr)(A),\\
+\mathrm{WSF}_{G''}(A\cap\widehat{\mathcal A})&=\mathrm{WSF}_{\widetilde G}(\mathcal A)\;\Xi\bigl(\mathbf
+0\otimes\mathrm{WSF}_{G'}\bigr)(A),
+\end{align*}
+by Lemma~\ref{lem:noshort}. (a) The prefactors are at least $15/16$. By Theorem~\ref{thm:degree3},
+$\mathrm{FSF}_{G'}\ll\mathrm{WSF}_{G'}$, so $\mathbf 0\otimes\mathrm{FSF}_{G'}\ll\mathbf 0\otimes\mathrm{WSF}_{G'}$,
+and $\Xi$ preserves absolute continuity. This proves~(a). (b) The edge $b$ of $G'$ is an edge of $G''$, not
+subdivided. Taking $A=\{b\notin\mathfrak F\}$ gives $\mathrm{FSF}_{G''}(A\cap\widehat{\mathcal A})=0$ and
+$\mathrm{WSF}_{G''}(A\cap\widehat{\mathcal A})\ge\frac{15}{16}\cdot\frac1{1+2R'}>0$, by Theorem~\ref{thm:degree3} and
+Proposition~\ref{prop:join}. If the two forests were mutually singular, there would be an event $A$ with
+$\mathrm{FSF}_{G''}(A)=1$ and $\mathrm{WSF}_{G''}(A)=0$; by~(a), $\mathrm{FSF}_{G''}(A\cap\widehat{\mathcal A})=0$, whereas it
+equals $\mathrm{FSF}_{G''}(\widehat{\mathcal A})\ge15/16$. (c) is Lemma~\ref{lem:support}.
+\end{proof}
+
+\section*{Code and data availability}
+The paper uses no data and no computer code. All computations are written out in the proofs.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+On 2--3 December 2026 a Codex agent (OpenAI), working on a list of open problems, proposed the networks $G$, $G'$ and
+$G''$ and the proofs of Theorems~\ref{thm:weighted}, \ref{thm:degree3} and~\ref{thm:oneend}. Claude Opus~5.5
+(Anthropic), working in Claude Code, wrote the paper. This includes the written proofs, among them the proofs of
+Lemmas~\ref{lem:liouville} and~\ref{lem:liou3} in the form given here. The question is Question~10.58 of Lyons and
+Peres~\cite{LP}, first asked by Benjamini, Lyons, Peres and Schramm~\cite[Question~15.11]{BLPS}. The free and wired
+uniform spanning forests and Theorem~\ref{thm:blps} are due to~\cite{BLPS}, and Wilson's algorithm is due
+to~\cite{Wil}. The author chose the line of problems and directed the work, and is responsible for every mathematical
+claim in the paper, for any remaining error, and for decisions concerning its dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+
+Each row gives the place where the symbol is first used.
+
+{\small
+\begin{longtable}{p{0.27\linewidth}p{0.47\linewidth}p{0.17\linewidth}}
+\toprule
+Symbol & Meaning & First use\\
+\midrule
+\endhead
+$\Gamma=(V,E,c)$ & network: vertex set, edge set, conductances & \S\ref{sec:intro}\\
+$t$, $c(t)$ & spanning tree; its weight $\prod_{e\in t}c(e)$ & \S\ref{sec:intro}\\
+$V_L$, $\Gamma[V_L]$ & exhaustion; induced network & \S\ref{sec:intro}\\
+$\mathrm{FSF}_\Gamma$, $\mathrm{WSF}_\Gamma$ & free and wired uniform spanning forests & \S\ref{sec:intro}\\
+$\mathfrak F$ & random spanning forest & \S\ref{sec:intro}\\
+$\mu\ll\nu$ & $\mu$ is absolutely continuous with respect to $\nu$ & \S\ref{sec:intro}\\
+$H$, $\Lambda_j$, $N_j$, $o$ & layered network; its levels; $4^j$; its root & \S\ref{sec:intro}\\
+$c_j$ & conductance of the edges between $\Lambda_j$ and $\Lambda_{j+1}$ & \eqref{eq:cj}\\
+$G$, $H^{(1)}$, $H^{(2)}$, $o_1$, $o_2$, $b$ & two copies of $H$ joined by the edge $b$; their roots & \S\ref{sec:intro}\\
+$\widehat G$ & $G$ with every edge other than $b$ subdivided & \S\ref{sec:intro}, Cor.~\ref{cor:simple}\\
+$G'$, $H'$, $R'$ & degree-three graph; its half; resistance from the root of $H'$ to infinity & Thm.~\ref{thm:degree3}\\
+$\mathcal K$ & finite set of vertices & \S\ref{sec:intro}\\
+$G''$, $\gamma_j$ & one-ended graph; its added paths & Thm.~\ref{thm:oneend}\\
+$\widehat{\mathcal A}$ & event that every $\gamma_j$ has an edge outside $\mathfrak F$ & Thm.~\ref{thm:oneend}\\
+$A$ & an event & Thm.~\ref{thm:oneend}\\
+$S$, $D$ & finite sets of present and absent edges; an atom $S$ & Thm.~\ref{thm:oneend}\\
+$\mathcal Z(\Gamma)$, $\mathrm{UST}_\Gamma$ & sum of weights of spanning trees; uniform spanning tree & \S\ref{sec:prelim}\\
+$\mathfrak f$, $\mathcal Z(\Gamma;s,s')$, $\mathrm{USF}^{s,s'}_\Gamma$ & separating forest; sum of weights of
+separating forests; their law & \S\ref{sec:prelim}\\
+$R(s\leftrightarrow s';\Gamma)$, $C(s\leftrightarrow s';\Gamma)$ & effective resistance; effective conductance &
+\S\ref{sec:prelim}\\
+$\mathcal D(f)$, $df$, $e^-$, $e^+$ & Dirichlet energy; difference along an edge; endpoints of an oriented edge &
+\S\ref{sec:prelim}\\
+$a$, $e^*$, $\Gamma^a$ & conductance of an added edge; the edge; the enlarged network & Lemma~\ref{lem:twoterminal}\\
+$\Gamma/S$, $\Gamma\setminus D$ & contraction of $S$ (loops removed); deletion of $D$ & \S\ref{sec:prelim}\\
+$E'$, $Q$, $\hat s$, $\hat s'$, $\Gamma_{ss'}$ & observed edges; network after the observation; images of
+$s,s'$; $\Gamma$ with $s,s'$ identified &
+Lemma~\ref{lem:atom}\\
+$\pi(x)$ & total conductance at $x$ & \S\ref{sec:prelim}\\
+$v_0$, $v_i$, $\mathcal T_i$ & root, other vertices and growing trees in Wilson's algorithm &
+\S\ref{sec:prelim}\\
+$X$, $Y$, $\mathrm{LE}(X)$ & random walks; loop erasure of $X$ & Lemma~\ref{lem:wilson}\\
+$\Gamma^{\mathrm W}_L$, $\partial_L$ & wired network; its sink & \S\ref{sec:prelim}\\
+$h$ & harmonic function & \S\ref{sec:prelim}\\
+$\langle f_1,f_2\rangle$, $\zeta$ & energy inner product; finitely supported function & Lemma~\ref{lem:liouville}\\
+$M$, $h_M$, $\tau_{V\setminus V_k}$, $\tilde h_k$, $\tilde h$ & truncation level; truncated $h$; exit time; harmonic
+extensions; their limit & Lemma~\ref{lem:liouville}\\
+$F$, $\varepsilon$ & finite set of edges and tolerance in the proof & Lemma~\ref{lem:liouville}\\
+$\Gamma_L$, $\partial$ & $\Gamma^{\mathrm W}_L$ and its sink & \S\ref{sec:general}\\
+$K$ & bound in (A3) & \S\ref{sec:general}\\
+$\mu_L$, $\nu_L$ & wired tree law; separating forest law & \S\ref{sec:general}\\
+$\mu$, $\nu$ & $\mathrm{WSF}_\Gamma$; the separated limit & \S\ref{sec:general}, Rem.~\ref{rem:unique}\\
+$R_L$, $R$ & resistance from $o$ to $\partial$ in $\Gamma_L$; its limit & \S\ref{sec:general}\\
+$E_n$, $\mathcal F_n$ & observed edges; their $\sigma$-algebra & \S\ref{sec:general}\\
+$Q_{L,S}$, $\hat o$ & network after the observation $S$; image of $o$ & \S\ref{sec:general}\\
+$\kappa_n$, $L_n$ & conductance bounds in (A2); levels from which (A2) holds & \S\ref{sec:general}\\
+$Z_n$, $Z$ & density martingale; density $d\mu/d\nu$ & Prop.~\ref{prop:half}\\
+$\Gamma^{\bowtie}$, $\Gamma^{(i)}$ & joined network; its two copies & \S\ref{sec:general}\\
+$V^{(i)}_L$, $V^{\bowtie}_L$, $\Gamma^{(i)}_L$, $\Gamma^{\bowtie}_L$ & exhaustions of the copies and of
+$\Gamma^{\bowtie}$; wired networks & Prop.~\ref{prop:join}\\
+$\omega_b$, $\omega_1$, $\omega_2$, $\delta_0$, $\delta_1$ & coordinates of a configuration of $\Gamma^{\bowtie}$; point
+masses for the state of $b$ & \S\ref{sec:general}\\
+$n_i$, $t_i$, $\mathcal Z'$ & $|V^{(i)}_L|$; edges of a tree in the $i$th copy; $\mathcal Z(\Gamma_L;o,\partial)$ &
+Prop.~\ref{prop:join}\\
+$|x|$, $H_L$ & level of $x$; wired network of $H$ & \S\ref{sec:weighted}\\
+$h_k$ & value of $h$ on $\Lambda_k$ & Lemma~\ref{lem:harmH}\\
+$E_n$ (in $H$ and in $H'$) & edges up to level $n$ & \S\ref{sec:weighted}, \S\ref{sec:degree3}\\
+$\mathcal C_0(S)$, $m_n$, $B_n$ & vertex set of the component of $o$ in $S$; its size in $\Lambda_n$; $2^{-n}m_n$ &
+\S\ref{sec:weighted}\\
+$r_{n,L}$ & resistance beyond level $n$ & \S\ref{sec:weighted}\\
+$\mathcal C$, $\hat c$ & an observed component (a finite component in Lemma~\ref{lem:support}); its image &
+Lemma~\ref{lem:resH}\\
+$\varphi$, $\varphi_k$ & potential of a unit current; its value on $\Lambda_k$ & Lemma~\ref{lem:resH}\\
+$\mathcal G$, $\mathcal G_L$, $g_j$, $\bar g(n,j)$ & Green functions; expected visits of the level chain &
+Lemma~\ref{lem:greenH}\\
+$\bar h_k$ & average of $h$ on $\Lambda_k$ & Lemma~\ref{lem:harmH}\\
+$\rho_n$ & exact density on $\mathcal F_n$ & Prop.~\ref{prop:exact}\\
+$\mathcal N$, $\widehat{\mathcal N}$, $\widehat E$ & network; its subdivision; edge set of the subdivision &
+\S\ref{sec:subdivide}\\
+$\mathbf P$, $\mathbf Q$ & measures on $\{0,1\}^E$; in Lemma~\ref{lem:support}, $\mathbf P$ is either forest &
+\S\ref{sec:subdivide}\\
+$E_*$, $\ell(e)$, $P_e$, $\Xi$ & subdivided edges; their lengths; their paths; lifting kernel & \S\ref{sec:subdivide}\\
+$\hat t$, $t$ & spanning trees of $\widehat{\mathcal N}$ and of $\mathcal N$ & Lemma~\ref{lem:subdivide}\\
+$\widehat V^{\mathrm F}_L$, $\widehat V^{\mathrm W}_L$, $F_0$, $\widehat A$, $\eta$ & exhaustions of the subdivision;
+finite edge set; cylinder event; configuration on $F_0$ & Lemma~\ref{lem:subdivide}\\
+$T(d)$ & binary tree with $d$ leaves & \S\ref{sec:degree3}\\
+$\lambda$, $\ell_j$ & $256$; length $4\lambda8^j$ of a connector between levels $j$ and $j+1$ & \S\ref{sec:degree3}\\
+$d_j$, $\Delta_j$ & number of leaves of a block of level $j$; diameter bound $4j+8$ & \S\ref{sec:degree3}\\
+$H'_L$, $V_L$ (in $H'$) & wired network of $H'$; its exhaustion & \S\ref{sec:degree3}\\
+$\mathcal B_j$, $\beta$, $\beta_o$, $T_\beta$ & blocks of level $j$; a block; the root block; its tree &
+\S\ref{sec:degree3}\\
+$z(\beta,\beta')$, $\chi(\beta,\beta')$ & leaf of $\beta$ assigned to $\beta'$; connector & \S\ref{sec:degree3}\\
+$k_n$ & number of leaves of level $n$ toward level $n+1$ in $\mathcal C_0(S)$ & \S\ref{sec:degree3}\\
+$\theta$ & unit flow from $o$ & Lemma~\ref{lem:res3}\\
+$\mathcal S(\beta)$, $\Phi(\beta)$ & block with its connectors; far ends of the connectors & \S\ref{sec:degree3}\\
+$\mathrm{Unif}$ & uniform law & Lemma~\ref{lem:liou3}\\
+$c(\beta,\beta')$, $c_z$, $\bar c_j$ & reciprocal connector lengths; their sum over a block & \S\ref{sec:degree3}\\
+$\epsilon_j$, $\epsilon_*$ & exit errors $\Delta_j\bar c_j$; their maximum $9/256$ & \eqref{eq:eps}\\
+$\sigma$ & exit time from $\beta$ & Lemma~\ref{lem:exit}\\
+$U_\beta$, $\psi$, $u_i$, $\ell$, $\bar z$, $\Theta$, $\Theta'$ & interior of $\mathcal S(\beta)$; expected visits;
+connector vertices; connector length; far end; subtrees & Lemma~\ref{lem:exit}\\
+$\Sigma_k$, $W_k$, $\tau_{\Sigma_k}$, $\mu^k_x$ & entrance leaves; region below level $k$; hitting time; hitting law &
+Lemma~\ref{lem:liou3}\\
+$\xi_*$, $\mathrm{osc}_k$ & Doeblin constant; oscillation on $\Sigma_k$ & Lemma~\ref{lem:liou3}\\
+$\alpha_i$, $\beta_i$, $J_i$, $\mathcal F_{\alpha_i}$ & arrival times; visited blocks; their levels; the past &
+\S\ref{sec:degree3}\\
+$p_j$, $p_*$ & lower bounds for the outward probability & \S\ref{sec:degree3}\\
+$p$, $\varrho_s$, $\varrho_*$, $w_r$, $\Psi$, $\varpi$, $\vartheta$, $l$ & outward probability; ratios; scale function
+and constants & Lemma~\ref{lem:visits}\\
+$\Gamma^\circ_L$, $e_i$, $e'_i$ & free or wired finite network; edges of $D$; edges of $S$ & Lemma~\ref{lem:support}\\
+$\Upsilon_i$, $r_i$ & detour around $e_i$ avoiding $D$; its resistance & Lemma~\ref{lem:support}\\
+$\Pi$, $\Gamma^\circ_{L,i}$, $C'$, $\Gamma^\dagger$, $\hat x$ & conductance bound; networks; an effective conductance;
+contracted network; image of a vertex & Lemma~\ref{lem:support}\\
+$H'^{(1)}$, $H'^{(2)}$ & the two copies of $H'$ in $G'$ & \S\ref{sec:oneend}\\
+$\bar\beta_j$, $\bar\beta'_j$, $x_j$, $y_j$ & blocks and endpoints of the added paths & \S\ref{sec:oneend}\\
+$\Upsilon_j$, $r_j$ & detour from $x_j$ to $y_j$ in $G'$; its length, which is its resistance & \S\ref{sec:oneend}\\
+$q_j$, $a_j$ & length of $\gamma_j$; $1/q_j$ & \S\ref{sec:oneend}\\
+$\widetilde G$, $s_j$ & $G'$ with the edges $s_j$ of conductance $a_j$ & \S\ref{sec:oneend}\\
+$\mathcal U$, $j_0$ & connected set and level in the proof & Lemma~\ref{lem:oneend}\\
+$\widetilde V_L$, $\omega_s$, $\omega_0$, $\mathbf 0$ & exhaustion; coordinates; point mass at $\omega_s\equiv0$ &
+\S\ref{sec:oneend}\\
+$\mathcal A$ & event that no edge $s_j$ is present & \S\ref{sec:oneend}\\
+$\tilde\mu$, $\mu^0$, $\widetilde G_L$, $G'_L$, $\mathbb U_L$ & laws and finite networks in the proof &
+Lemma~\ref{lem:noshort}\\
+$\mathcal A_L$, $\mathcal A^{(k)}$, $\varsigma_k$ & no $s_j$ with $j\le L-1$, or with $j\le k$, is present; tail sums
+& Lemma~\ref{lem:noshort}\\
+\bottomrule
+\end{longtable}
+}
+
+\begin{thebibliography}{99}
+\bibitem{BLPS} I.~Benjamini, R.~Lyons, Y.~Peres and O.~Schramm, \emph{Uniform spanning forests}, Ann. Probab.
+\textbf{29} (2001), no.~1, 1--65, \url{https://doi.org/10.1214/aop/1008956321}.
+\bibitem{LP} R.~Lyons and Y.~Peres, \emph{Probability on Trees and Networks}, Cambridge Series in Statistical and
+Probabilistic Mathematics~42, Cambridge University Press, 2016. Numbered items and pages cited here refer to the
+authors' electronic version of 19 August 2026, \url{https://rdlyons.pages.iu.edu/prbtree/book_pb.pdf}.
+\bibitem{Lyo} R.~Lyons, \emph{Determinantal probability measures}, Publ. Math. Inst. Hautes \'Etudes Sci.
+\textbf{98} (2003), 167--212.
+\bibitem{Wil} D.~B.~Wilson, \emph{Generating random spanning trees more quickly than the cover time}, in Proceedings
+of the Twenty-Eighth Annual ACM Symposium on the Theory of Computing (STOC 1996), ACM, New York, 1996, 296--303.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
